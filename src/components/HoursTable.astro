@@ -1,0 +1,13 @@
+---
+import { formatTimeShort, toMinutes } from '../lib/dates';
+interface Props { outlet: { name: string; hours: Record<string, string[][]> } }
+const { outlet } = Astro.props;
+const days = [['mon', 'Monday'], ['tue', 'Tuesday'], ['wed', 'Wednesday'], ['thu', 'Thursday'], ['fri', 'Friday'], ['sat', 'Saturday'], ['sun', 'Sunday']];
+const fmt = (r: string[][]) => (r.length ? r.map(([a, b]) => `${formatTimeShort(toMinutes(a))} – ${formatTimeShort(toMinutes(b))}`).join(', ') : 'Closed');
+---
+<table class="hours-table" data-hours-table>
+  <caption class="sr-only">Opening hours, {outlet.name} (Kota Kinabalu time)</caption>
+  <tbody>
+    {days.map(([k, name]) => <tr data-day={k}><th scope="row">{name}</th><td>{fmt(outlet.hours[k] ?? [])}</td></tr>)}
+  </tbody>
+</table>

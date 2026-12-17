@@ -1,0 +1,20 @@
+---
+interface Props { words: string[]; variant?: 'orange' | 'teal' | 'pink' | 'mint'; reverse?: boolean }
+import products from '../data/products.json';
+const { variant = 'orange', reverse = false } = Astro.props;
+// Every strip shows the shop's menu (Niekki, 17 Dec 2026); the words prop is kept but no longer used.
+const words = [...new Set(products.map((p) => p.name))];
+const dot = '<svg class="marquee__dot" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 5.6 4.4 9.2 10 10-5.6.8-9.2 4.4-10 10-.8-5.6-4.4-9.2-10-10 5.6-.8 9.2-4.4 10-10z" fill="currentColor"/></svg>';
+// The word list repeats so the track is always wider than the screen; the second half is a visual copy.
+const group = [...words, ...words, ...words];
+---
+<div class:list={['marquee', `marquee--${variant}`, { 'marquee--reverse': reverse }]}>
+  <p class="sr-only">{words.join(' · ')}</p>
+  <div class="marquee__track" aria-hidden="true">
+    {[0, 1].map(() => (
+      <div class="marquee__group">
+        {group.map((w) => (<><span class="marquee__item">{w}</span><Fragment set:html={dot} /></>))}
+      </div>
+    ))}
+  </div>
+</div>

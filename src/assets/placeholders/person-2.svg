@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" width="300" height="380" role="img" aria-label="Placeholder figure 2 — replace with a real photo">
+<rect x="6" y="6" width="288" height="368" rx="40" fill="#7FDBCE" stroke="#FFFFFF" stroke-width="10"/>
+<path d="M60 380c0-90 40-140 90-140s90 50 90 140z" fill="#8BCBBD" stroke="#4A2015" stroke-width="7"/>
+<circle cx="150" cy="150" r="62" fill="#E0A058" stroke="#4A2015" stroke-width="7"/>
+<path d="M88 140c0-50 30-72 62-72s62 22 62 72c-20-24-44-30-62-30s-42 6-62 30z" fill="#2E1B14" stroke="#4A2015" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="128" cy="158" r="6" fill="#4A2015"/><circle cx="172" cy="158" r="6" fill="#4A2015"/>
+<circle cx="116" cy="178" r="10" fill="#F8A090"/><circle cx="184" cy="178" r="10" fill="#F8A090"/>
+<path d="M132 186q18 16 36 0" fill="none" stroke="#4A2015" stroke-width="6" stroke-linecap="round"/>
+<rect x="70" y="330" width="160" height="34" rx="17" fill="#FFFFFF" stroke="#4A2015" stroke-width="4"/>
+<text x="150" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#4A2015">PLACEHOLDER</text>
+</svg>

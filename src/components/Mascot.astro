@@ -1,0 +1,15 @@
+---
+import { Picture } from 'astro:assets';
+import { mascot } from '../lib/images';
+type Pose = 'wave' | 'chef' | 'hug' | 'jump' | 'wink';
+interface Props { pose: Pose; class?: string; eager?: boolean; sizes?: string }
+const { pose, class: cls = 'mascot', eager = false, sizes = '(max-width: 760px) 70vw, 420px' } = Astro.props;
+const alts: Record<Pose, string> = {
+  wave: 'The NOMS mascot waving and holding a cookie',
+  chef: 'The NOMS mascot in a chef hat holding a tray of cookies',
+  hug: 'The NOMS mascot hugging a big cookie',
+  jump: 'The NOMS mascot jumping with a cookie in hand',
+  wink: 'The NOMS mascot winking and holding a heart-shaped cookie',
+};
+---
+<Picture src={mascot(pose)} alt={alts[pose]} class={cls} formats={['avif', 'webp']} widths={[240, 420, 640]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />

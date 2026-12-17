@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import EventCard from '../components/EventCard.astro';
+import events from '../data/events.json';
+import site from '../data/site.json';
+import { asset } from '../lib/images';
+import { bucketEvents } from '../lib/schedule';
+
+// Built with today's buckets; the browser re-sorts on load so the page never goes stale between deploys.
+const b = bucketEvents(events);
+const eventLd = events.map((e) => ({
+  '@context': 'https://schema.org', '@type': 'Event', name: `NOMS at ${e.title}`, description: e.description,
+  startDate: e.startDate, endDate: e.endDate, eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', image: new URL(asset(e.image).src, site.url).href,
+  location: { '@type': 'Place', name: e.venue, address: { '@type': 'PostalAddress', streetAddress: e.address, addressLocality: 'Kota Kinabalu', addressRegion: 'Sabah', addressCountry: 'MY' } },
+  organizer: { '@type': 'Organization', name: 'NOMS', url: site.url },
+}));
+---
+<Base title="Pop-ups, Bazaars & Collabs — Where to Find NOMS Cookies in KK" description="Upcoming NOMS cookie pop-ups, bazaars and brand collabs around Kota Kinabalu, Sabah. Dates, hours and directions." og="pop-ups" jsonLd={eventLd}>
+  <PageHead title="Pop-ups & Collabs" lead="We love a good bazaar. Here's where to catch us outside our four outlets." panel={false} />
+
+  <div class="panel section events-panel">
+    <div class="container">
+      <section aria-labelledby="now-h" data-bucket="now">
+        <h2 id="now-h">Happening now</h2>
+        <div class="notes-grid" data-list>{b.now.map((e) => <div class="note-wrap" data-event data-start={e.startDate} data-end={e.endDate}><EventCard event={e} /></div>)}</div>
+        <p class="empty-note" data-empty hidden={b.now.length > 0}>Nothing on right now — check what's coming up below.</p>
+      </section>
+      <section aria-labelledby="up-h" data-bucket="upcoming" class="section--tight">
+        <h2 id="up-h">Upcoming</h2>
+        <div class="notes-grid" data-list>{b.upcoming.map((e) => <div class="note-wrap" data-event data-start={e.startDate} data-end={e.endDate}><EventCard event={e} /></div>)}</div>
+        <p class="empty-note" data-empty hidden={b.upcoming.length > 0}>New dates coming soon. Follow us on Instagram for announcements.</p>
+      </section>
+      <section aria-labelledby="past-h" data-bucket="past">
+        <details class="past-events">
+          <summary><span id="past-h">Past pop-ups</span> <span class="small" data-count>({b.past.length})</span></summary>
+          <div class="notes-grid" data-list>{b.past.map((e) => <div class="note-wrap" data-event data-start={e.startDate} data-end={e.endDate}><EventCard event={e} /></div>)}</div>
+        </details>
+      </section>
+    </div>
+  </div>
+
+  <section class="section container center">
+    <h2>Want NOMS at your event?</h2>
+    <p class="lead">Booths, bazaars, office parties and brand collabs — tell us what you have in mind.</p>
+    <div class="btn-row"><a class="btn btn--primary" href="/event-orders?type=Booth%2FPop-up">Send an event enquiry</a></div>
+  </section>
+</Base>
+
+<script>
+  import { bucketEvents } from '../lib/schedule';
+  // Re-sort into now / upcoming / past using today's date in Asia/Kuching.
+  const wraps = [...document.querySelectorAll<HTMLElement>('[data-event]')];
+  const items = wraps.map((el) => ({ el, startDate: el.dataset.start!, endDate: el.dataset.end! }));
+  const buckets = bucketEvents(items);
+  for (const [name, list] of Object.entries(buckets)) {
+    const section = document.querySelector<HTMLElement>(`[data-bucket="${name}"]`);
+    if (!section) continue;
+    section.querySelector('[data-list]')!.replaceChildren(...list.map((i) => i.el));
+    const empty = section.querySelector<HTMLElement>('[data-empty]');
+    if (empty) empty.hidden = list.length > 0;
+    const count = section.querySelector('[data-count]');
+    if (count) count.textContent = `(${list.length})`;
+  }
+</script>

@@ -1,0 +1,47 @@
+---
+import site from '../data/site.json';
+import outlets from '../data/outlets.json';
+import Icon from './Icon.astro';
+import { waLink } from '../lib/whatsapp';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="stack">
+      <a href="/" class="footer-logo" aria-label="NOMS home"><img src="/brand/noms-wordmark.png" alt="" width="640" height="153" loading="lazy" /></a>
+      <p>{site.tagline}. Soft-baked cookies from Kota Kinabalu, Sabah.</p>
+      <div class="drawer-social">
+        <a class="social-btn" role="img" aria-label="NOMS on Instagram"><Icon name="instagram" /></a>
+        <a class="social-btn" role="img" aria-label="NOMS on TikTok"><Icon name="tiktok" /></a>
+        <a class="social-btn" role="img" aria-label="NOMS on Facebook"><Icon name="facebook" /></a>
+      </div>
+    </div>
+    <nav aria-label="Footer">
+      <h2 class="footer-h">Explore</h2>
+      <ul class="footer-links">
+        <li><a href="/menu">Menu &amp; prices</a></li>
+        <li><a href="/build-a-box">Build a box</a></li>
+        <li><a href="/pop-ups">Pop-ups &amp; collabs</a></li>
+        <li><a href="/event-orders">Event orders</a></li>
+        <li><a href="/find-us">Find us</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="footer-h">Visit us</h2>
+      <ul class="footer-links">
+        {outlets.map((o) => <li><a href={`/find-us#${o.id}`}>{o.name}</a></li>)}
+      </ul>
+      <p class="small">Pickup orders via WhatsApp: <a href={waLink(site.whatsappNumber, site.enquiryMessage)} target="_blank" rel="noopener">+{site.whatsappNumber}</a></p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {year} NOMS, Kota Kinabalu. All rights reserved.</p>
+    <ul>
+      <li><a href="/terms">Terms</a></li>
+      <li><a href="/privacy">Privacy</a></li>
+    </ul>
+  </div>
+</footer>

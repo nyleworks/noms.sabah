@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+// The same bar is drawn twice: in the page header, and at the top of the open menu panel (where the
+// hamburger becomes the close button), so the menu looks like it drops down from under one header.
+interface Props { inMenu?: boolean }
+const { inMenu = false } = Astro.props;
+const Tag = inMenu ? 'div' : 'header';
+---
+<Tag class:list={['site-header', { 'site-header--menu': inMenu }]}>
+  <div class="site-header__inner">
+    <div class="site-header__left">
+      <a class="logo-link" href="/" aria-label="NOMS home">
+        <img src="/brand/noms-wordmark.png" alt="" width="640" height="153" />
+      </a>
+      {inMenu ? (
+        <button class="hbtn" type="button" data-drawer-close aria-label="Close menu" autofocus>
+          <Icon name="close" />
+        </button>
+      ) : (
+        <button class="hbtn" type="button" data-drawer-open="menu-drawer" aria-controls="menu-drawer" aria-expanded="false" aria-label="Open menu">
+          <Icon name="menu" />
+        </button>
+      )}
+    </div>
+    <div class="site-header__right">
+      <a class="hbtn hbtn--text hide-mobile" href="/find-us">Find us</a>
+      <button class="hbtn" type="button" data-drawer-open="search-overlay" aria-controls="search-overlay" aria-expanded="false" aria-label="Search">
+        <Icon name="search" />
+      </button>
+      <button class="hbtn" type="button" data-drawer-open="cart-drawer" aria-controls="cart-drawer" aria-expanded="false" aria-label="Open bag" data-bag-button>
+        <Icon name="bag" />
+        <span class="bag-count" data-count="0" data-bag-count aria-hidden="true">0</span>
+      </button>
+    </div>
+  </div>
+</Tag>

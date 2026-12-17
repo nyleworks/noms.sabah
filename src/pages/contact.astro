@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import OutletStatus from '../components/OutletStatus.astro';
+import Icon from '../components/Icon.astro';
+import outlets from '../data/outlets.json';
+import site from '../data/site.json';
+import { waLink } from '../lib/whatsapp';
+const channels = [
+  { name: 'WhatsApp', href: waLink(site.whatsappNumber, site.enquiryMessage), icon: 'whatsapp', note: `+${site.whatsappNumber} · orders & questions` },
+  { name: 'Instagram', icon: 'instagram', note: `@${site.instagramHandle}` },
+  { name: 'TikTok', icon: 'tiktok', note: 'Behind the scenes' },
+  { name: 'Facebook', icon: 'facebook', note: 'News & events' },
+];
+---
+<Base title="Contact NOMS — WhatsApp & Outlets in KK" description="Contact NOMS cookies in Kota Kinabalu on WhatsApp or visit our outlets at City Mall, Karamunsing, Riverson and ITCC." og="contact">
+  <PageHead title="Contact Us" lead="The fastest way to reach us is WhatsApp — the same number serves all four outlets." />
+  <section class="container section">
+    <div class="gift-grid">
+      {channels.map((c) => (
+        <a class="gift-card contact-card" href={c.href} target={c.href ? '_blank' : undefined} rel={c.href ? 'noopener' : undefined}>
+          <span class="badge__icon"><Icon name={c.icon} /></span>
+          <h2 class="h3-size">{c.name}</h2>
+          <p>{c.note}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="container section--tight" aria-labelledby="outlets-h">
+    <h2 id="outlets-h">Our outlets</h2>
+    <div class="outlet-grid">
+      {outlets.map((o) => (
+        <article class="outlet-card">
+          <h3>{o.name}</h3>
+          <OutletStatus outlet={o} />
+          <address>{o.address}</address>
+          <a class="link-arrow" href={`/find-us#${o.id}`}>Hours &amp; directions →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,15 @@
+---
+// One image component for placeholders (SVG, passed through) and real photos (AVIF/WebP via <Picture>).
+import { Picture } from 'astro:assets';
+import { asset } from '../lib/images';
+interface Props { src: string; alt: string; class?: string; sizes?: string; widths?: number[]; eager?: boolean }
+const { src, alt, class: cls, sizes = '(max-width: 760px) 90vw, 340px', widths = [240, 400, 640], eager = false } = Astro.props;
+const img = asset(src);
+const isSvg = img.format === 'svg';
+const loading = eager ? 'eager' : 'lazy';
+---
+{isSvg ? (
+  <img src={img.src} width={img.width} height={img.height} alt={alt} class={cls} loading={loading} decoding="async" />
+) : (
+  <Picture src={img} alt={alt} class:list={[cls, 'is-photo']} formats={['avif', 'webp']} widths={widths} sizes={sizes} loading={loading} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+)}

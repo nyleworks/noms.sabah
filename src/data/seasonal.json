@@ -1,0 +1,38 @@
+{
+  "drops": [
+    {
+      "id": "cny-2027",
+      "title": "Prosperity Cookie Box",
+      "season": "Chinese New Year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-02-12",
+      "badge": "Pre-order now",
+      "image": "placeholders/box-cny.svg",
+      "description": "Placeholder copy: a red-and-gold box of 6 soft cookies for open houses and gifting. Huat ah!",
+      "products": [
+        { "id": "cny-prosperity-box", "name": "CNY Prosperity Box (6 pcs)", "priceSen": 5200, "description": "Placeholder: 6 festive soft cookies in a red gift box." },
+        { "id": "cny-mini-bottle-duo", "name": "CNY Mini Bottle Duo", "priceSen": 2800, "description": "Placeholder: 2 mini crunchy bottles with festive labels." }
+      ],
+      "giftOptions": ["Red & gold gift box", "Gold ribbon", "Handwritten greeting card"]
+    },
+    {
+      "id": "valentines-2027",
+      "title": "Sweetheart Box",
+      "season": "Valentine's",
+      "availableFrom": "2027-02-01",
+      "availableTo": "2027-02-14",
+      "badge": "Limited",
+      "image": "placeholders/box-valentine.svg",
+      "description": "Placeholder copy: heart-shaped cookies and a love note, because words are hard and cookies are easy.",
+      "products": [
+        { "id": "valentine-sweetheart-box", "name": "Sweetheart Box (4 pcs)", "priceSen": 3800, "description": "Placeholder: 4 heart-shaped cookies in a pink box." }
+      ],
+      "giftOptions": ["Pink gift box", "Love-note card"]
+    }
+  ],
+  "gifting": [
+    { "id": "gift-box-4", "title": "Gift-ready Box of 6", "description": "Any 6 flavours in a ribboned gift box. Build it, we'll wrap it.", "priceSen": null, "cta": "build", "image": "placeholders/box-4.svg" },
+    { "id": "corporate", "title": "Corporate Gifting", "description": "Branded stickers, bulk boxes and staggered pickups for your team or clients.", "priceSen": null, "cta": "enquire", "eventType": "Corporate", "image": "placeholders/box-cny.svg" },
+    { "id": "custom-message", "title": "Custom Message Cards", "description": "Tell us what to write and we'll tuck a card into every box.", "priceSen": null, "cta": "enquire", "eventType": "Other", "image": "placeholders/box-valentine.svg" }
+  ]
+}

@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import seasonal from '../data/seasonal.json';
+import site from '../data/site.json';
+import { formatRM } from '../lib/pricing';
+import { formatDateShort } from '../lib/dates';
+import { featuredDrop } from '../lib/schedule';
+
+const featured = featuredDrop(seasonal.drops);
+const others = seasonal.drops.filter((d) => d.id !== featured?.drop.id && d.availableTo >= new Date().toISOString().slice(0, 10));
+const crumbsLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+  { '@type': 'ListItem', position: 2, name: 'Seasonal & Gifting', item: site.url + '/seasonal' },
+] };
+---
+<Base title="Seasonal Cookie Drops & Gift Boxes in Kota Kinabalu" description="Limited NOMS cookie drops for Chinese New Year, Hari Raya, Kaamatan, Christmas and Valentine's, plus cookie gift boxes and corporate gifting in Sabah." og="seasonal" jsonLd={[crumbsLd]}>
+  <PageHead title="Seasonal Drops & Gifting" lead="Festive flavours, gift-ready boxes and cookies with a message. Here while they last." />
+
+  {featured && (
+    <section class="section--tight" aria-labelledby="drop-h">
+      <div class="panel panel--pink drop-hero" data-drop data-from={featured.drop.availableFrom} data-to={featured.drop.availableTo}>
+        <div>
+          <span class="sticker sticker--white">{featured.drop.badge}</span>
+          <h2 id="drop-h">{featured.drop.title}</h2>
+          <p class="lead">{featured.drop.description}</p>
+          <p class="label" data-drop-label>{featured.live ? `Available until ${formatDateShort(featured.drop.availableTo)}` : `Drops ${formatDateShort(featured.drop.availableFrom)}`}</p>
+          <div class="countdown" data-countdown aria-hidden="true" hidden>
+            <span class="countdown__unit"><span class="countdown__num" data-days>0</span><span class="countdown__label">days</span></span>
+            <span class="countdown__unit"><span class="countdown__num" data-hours>0</span><span class="countdown__label">hours</span></span>
+            <span class="countdown__unit"><span class="countdown__num" data-mins>0</span><span class="countdown__label">mins</span></span>
+          </div>
+          <div class="drop-products">
+            {featured.drop.products.map((p) => (
+              <div class="drop-product">
+                <div><h3>{p.name}</h3><p class="small">{p.description}</p></div>
+                <span class="drop-product__price">{formatRM(p.priceSen)}</span>
+                <button class="btn btn--primary btn--small" type="button" data-add={JSON.stringify({ kind: 'custom', id: p.id })} data-available-from={featured.drop.availableFrom} data-available-to={featured.drop.availableTo}>
+                  <Icon name="bag" /> Add to bag
+                </button>
+              </div>
+            ))}
+          </div>
+          <p class="small"><strong>Gift options:</strong> {featured.drop.giftOptions.join(' · ')}</p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {others.length > 0 && (
+    <section class="container section--tight" aria-labelledby="coming-h">
+      <h2 id="coming-h">Coming up</h2>
+      <div class="gift-grid">
+        {others.map((d) => (
+          <article class="gift-card">
+            <Img src={d.image} alt={`${d.title} (placeholder illustration)`} />
+            <span class="tag tag--limited">{d.badge}</span>
+            <h3>{d.season}: {d.title}</h3>
+            <p>{d.description}</p>
+            <p class="label">{formatDateShort(d.availableFrom)} – {formatDateShort(d.availableTo)}</p>
+            <a class="btn btn--secondary btn--small" href={`/event-orders?type=Other`}>Pre-order enquiry</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="container section" aria-labelledby="gift-h">
+    <div class="center">
+      <h2 id="gift-h">Gifting</h2>
+      <p class="lead">For birthdays, thank-yous, sorry-I-ate-yours and everything in between.</p>
+    </div>
+    <div class="gift-grid">
+      {seasonal.gifting.map((g) => (
+        <article class="gift-card">
+          <Img src={g.image} alt={`${g.title} (placeholder illustration)`} />
+          <h3>{g.title}</h3>
+          <p>{g.description}</p>
+          {g.cta === 'build'
+            ? <a class="btn btn--primary btn--small" href="/build-a-box?size=4">Build a gift box</a>
+            : <a class="btn btn--teal btn--small" href={`/event-orders?type=${encodeURIComponent(g.eventType ?? 'Other')}`}>Enquire</a>}
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { kkNow, daysBetween } from '../lib/dates';
+  const hero = document.querySelector<HTMLElement>('[data-drop]');
+  if (hero) {
+    const from = hero.dataset.from!, to = hero.dataset.to!;
+    const tick = () => {
+      const { date, minutes } = kkNow();
+      const live = date >= from && date <= to;
+      const target = live ? to : from;
+      // Count to the end of the last day (live) or the start of the first day (upcoming), KK time.
+      const mins = (daysBetween(date, target) + (live ? 1 : 0)) * 1440 - minutes;
+      const box = hero.querySelector<HTMLElement>('[data-countdown]')!;
+      box.hidden = mins <= 0 || date > to;
+      hero.querySelector('[data-days]')!.textContent = String(Math.floor(mins / 1440));
+      hero.querySelector('[data-hours]')!.textContent = String(Math.floor((mins % 1440) / 60));
+      hero.querySelector('[data-mins]')!.textContent = String(mins % 60);
+    };
+    tick();
+    setInterval(tick, 30_000);
+  }
+</script>

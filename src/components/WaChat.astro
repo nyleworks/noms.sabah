@@ -1,0 +1,25 @@
+---
+// WhatsApp pop-up (Niekki, 17 Dec 2026): pick a service, tap a few options, then WhatsApp opens with a filled message.
+// Not a chat format (Niekki). Logic lives in scripts/wa-chat.ts.
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+import outlets from '../data/outlets.json';
+---
+<div class="wa-chat" data-wa-chat data-number={site.whatsappNumber} data-outlets={JSON.stringify(outlets.map((o) => o.name))} role="dialog" aria-labelledby="wa-chat-title" hidden>
+  <div class="wa-chat__head">
+    <span class="wa-chat__title" id="wa-chat-title"><Icon name="whatsapp" /> How can we help?</span>
+    <button class="wa-chat__x" type="button" data-wa-close aria-label="Close"><Icon name="close" /></button>
+  </div>
+  <form class="wa-chat__body" data-wa-form>
+    <fieldset class="wa-chat__group">
+      <legend>Service</legend>
+      <div class="wa-chat__services" data-wa-services></div>
+    </fieldset>
+    <div data-wa-fields></div>
+    <label class="wa-chat__note" data-wa-note hidden>
+      <span data-wa-note-label>Anything else?</span>
+      <textarea rows="3" maxlength="300" data-wa-note-input placeholder="Optional"></textarea>
+    </label>
+    <button class="wa-chat__go" type="submit" data-wa-go disabled>Continue on WhatsApp</button>
+  </form>
+</div>

@@ -1,0 +1,95 @@
+---
+import Icon from './Icon.astro';
+import DeliveryButtons from './DeliveryButtons.astro';
+import outlets from '../data/outlets.json';
+import { asset, mascot, thumb } from '../lib/images';
+import products from '../data/products.json';
+import seasonal from '../data/seasonal.json';
+import { getImage } from 'astro:assets';
+import { LIMITS } from '../lib/whatsapp';
+const hug = await getImage({ src: mascot('hug'), width: 440, format: 'webp' });
+// Thumbnail URLs for the cart (the cart is rendered in the browser).
+const images: Record<string, string> = {
+  ...Object.fromEntries(await Promise.all(products.map(async (p) => [p.id, await thumb(p.image, 160)]))),
+  'box-2': asset('placeholders/box-2.svg').src,
+  'box-4': asset('placeholders/box-4.svg').src,
+  'box-6': asset('placeholders/box-4.svg').src,
+  combo: asset('placeholders/combo.svg').src,
+  'bottle-set': asset('placeholders/bottle-set.svg').src,
+  ...Object.fromEntries(seasonal.drops.flatMap((d) => d.products.map((p) => [`custom:${p.id}`, asset(d.image).src]))),
+};
+---
+<script type="application/json" id="cart-images" set:html={JSON.stringify(images)} />
+<dialog id="cart-drawer" class="drawer drawer--right" aria-labelledby="cart-title" data-drawer>
+  <div class="drawer__head">
+    <h2 class="drawer__title" id="cart-title">Your bag <span class="small" data-cart-count-text></span></h2>
+    <button class="close-btn" type="button" data-drawer-close aria-label="Close bag"><Icon name="close" /></button>
+  </div>
+
+  <div class="drawer__body">
+    <div class="cart-empty" data-cart-view="empty">
+      <img src={hug.src} width="220" height="220" alt="The NOMS mascot hugging a giant cookie" loading="lazy" />
+      <h3>Your bag is feeling crumby</h3>
+      <p>Fill it up with something gooey.</p>
+      <a class="btn btn--primary" href="/menu">Explore the menu</a>
+      <a class="link-arrow" href="/build-a-box">or build a box →</a>
+    </div>
+
+    <div class="cart-sent" data-cart-view="sent" hidden>
+      <img src={hug.src} width="220" height="220" alt="The NOMS mascot hugging a giant cookie" loading="lazy" />
+      <h3>Order sent! We'll confirm on WhatsApp</h3>
+      <p>Didn't see WhatsApp open? <a href="#" data-cart-resend target="_blank" rel="noopener">Tap here to open it again</a>.</p>
+      <div class="btn-row">
+        <button class="btn btn--primary btn--small" type="button" data-cart-clear>Clear my bag</button>
+        <button class="btn btn--secondary btn--small" type="button" data-cart-back>Keep my bag</button>
+      </div>
+    </div>
+
+    <div data-cart-view="filled" hidden>
+      <ul class="cart-items" data-cart-items aria-label="Items in your bag"></ul>
+      <form class="cart-form" id="cart-form" novalidate data-cart-form>
+        <h3 class="label">Pickup details</h3>
+        <div class="field">
+          <label for="cart-outlet">Outlet <span class="req" aria-hidden="true">*</span></label>
+          <select id="cart-outlet" name="outlet" required aria-describedby="cart-outlet-err">
+            <option value="">Choose an outlet</option>
+            {outlets.map((o) => <option value={o.id}>{o.name}</option>)}
+          </select>
+          <p class="field__error" id="cart-outlet-err"></p>
+        </div>
+        <div class="field">
+          <label for="cart-date">Pickup date <span class="req" aria-hidden="true">*</span></label>
+          <select id="cart-date" name="date" required aria-describedby="cart-date-hint cart-date-err" disabled>
+            <option value="">Choose an outlet first</option>
+          </select>
+          <p class="field__hint muted" id="cart-date-hint">Earliest pickup is tomorrow. Days the outlet is closed are left out.</p>
+          <p class="field__error" id="cart-date-err"></p>
+        </div>
+        <div class="field">
+          <label for="cart-time">Pickup time <span class="req" aria-hidden="true">*</span></label>
+          <select id="cart-time" name="time" required aria-describedby="cart-time-err" disabled>
+            <option value="">Choose a date first</option>
+          </select>
+          <p class="field__error" id="cart-time-err"></p>
+        </div>
+        <div class="field">
+          <label for="cart-name">Name <span class="req" aria-hidden="true">*</span></label>
+          <input id="cart-name" name="name" type="text" autocomplete="name" maxlength={LIMITS.name} required aria-describedby="cart-name-err" />
+          <p class="field__error" id="cart-name-err"></p>
+        </div>
+        <div class="field">
+          <label for="cart-notes">Notes <span class="muted small">(optional)</span></label>
+          <textarea id="cart-notes" name="notes" maxlength={LIMITS.notes} aria-describedby="cart-notes-count" placeholder="e.g. write 'Happy Birthday' on the box"></textarea>
+          <p class="field__hint muted" id="cart-notes-count" data-counter-for="cart-notes" data-max={LIMITS.notes}>0 / {LIMITS.notes}</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="drawer__foot" data-cart-foot hidden>
+    <div class="cart-sum"><span>Subtotal</span><span data-cart-subtotal>RM0.00</span></div>
+    <p class="small muted">In-store prices. Payment is confirmed with you on WhatsApp.</p>
+    <button class="btn btn--primary btn--block" type="submit" form="cart-form"><Icon name="whatsapp" /> Send order via WhatsApp</button>
+    <DeliveryButtons />
+  </div>
+</dialog>

@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Img from '../components/Img.astro';
+import { formatRM, pricing, softCookies, bottles } from '../lib/pricing';
+import site from '../data/site.json';
+
+const tagsFor = (p: (typeof softCookies)[number]) =>
+  ['all', p.type === 'soft' ? 'soft' : 'crunchy', p.specialty ? 'specialty' : '', p.tags.includes('new') ? 'new' : ''].filter(Boolean).join(' ');
+
+const sets = [
+  ...pricing.boxes.map((b) => ({ name: b.name, price: b.priceSen, desc: `Any ${b.size} soft cookies, mix & match. ★ specialty +${formatRM(pricing.specialtySurchargeSen)} each.`, img: 'photos/set-box.jpg', tint: 'set-box', href: `/build-a-box?size=${b.size}` })),
+  { name: pricing.combo.name, price: pricing.combo.priceSen, desc: `${pricing.combo.cookies} soft cookies + ${pricing.combo.bottles} mini crunchy bottle. ★ specialty +${formatRM(pricing.specialtySurchargeSen)} each.`, img: 'photos/set-combo.jpg', tint: 'set-combo', href: '/build-a-box?mode=combo' },
+  { name: pricing.bottleSet.name, price: pricing.bottleSet.priceSen, desc: `Any ${pricing.bottleSet.bottles} mini crunchy bottles, repeats welcome.`, img: 'photos/set-bottles.jpg', tint: 'set-bottles', href: '/build-a-box?mode=bottles' },
+];
+const menuLd = {
+  '@context': 'https://schema.org', '@type': 'Menu', name: 'NOMS cookie menu',
+  hasMenuSection: [
+    { '@type': 'MenuSection', name: 'Soft Cookies', hasMenuItem: softCookies.map((p) => ({ '@type': 'MenuItem', name: p.name, offers: { '@type': 'Offer', priceCurrency: 'MYR', price: ((pricing.single.standardSen + (p.specialty ? pricing.specialtySurchargeSen : 0)) / 100).toFixed(2) } })) },
+  ],
+};
+const crumbsLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+  { '@type': 'ListItem', position: 2, name: 'Menu', item: site.url + '/menu' },
+] };
+---
+<Base title="Cookie Menu & Prices — Soft Cookies, Boxes & Crunchy Bottles in KK" description="The full NOMS menu with in-store prices: soft-baked cookies from RM8, boxes of 6 for RM45, combos and mini crunchy cookie bottles. Pickup at 4 Kota Kinabalu outlets." og="menu" jsonLd={[menuLd, crumbsLd]}>
+  <PageHead title="NOMS Creation" />
+
+  <div class="container section">
+    <div class="menu-intro">
+      <div class="filters" data-filters role="group" aria-label="Filter the menu">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="soft" aria-pressed="false">Soft</button>
+        <button class="filter-btn" type="button" data-filter="crunchy" aria-pressed="false">Crunchy</button>
+        <button class="filter-btn" type="button" data-filter="specialty" aria-pressed="false">Specialty</button>
+        <button class="filter-btn" type="button" data-filter="new" aria-pressed="false">New</button>
+      </div>
+      <p class="sr-only" aria-live="polite" data-filter-status></p>
+    </div>
+
+    <section class="menu-section" id="soft" data-menu-section aria-labelledby="soft-h">
+      <div class="section-title"><h2 id="soft-h">Soft Cookies</h2><p class="price-note">{formatRM(pricing.single.standardSen)} each</p></div>
+      <div class="product-grid">
+        {softCookies.map((p) => <div class="product-cell" data-tags={tagsFor(p)}><ProductCard product={p} /></div>)}
+      </div>
+    </section>
+
+    <section class="menu-section" id="crunchy" data-menu-section aria-labelledby="crunchy-h">
+      <div class="section-title"><h2 id="crunchy-h">Mini Crunchy Bottles</h2><p class="price-note">Set of 2 · {formatRM(pricing.bottleSet.priceSen)}</p></div>
+      <div class="product-grid">
+        {bottles.map((p) => <div class="product-cell" data-tags={tagsFor(p)}><ProductCard product={p} /></div>)}
+      </div>
+    </section>
+
+    <section class="menu-section" id="boxes" data-menu-section aria-labelledby="boxes-h">
+      <div class="section-title"><h2 id="boxes-h">Boxes &amp; Sets</h2></div>
+      <div class="product-grid">
+        {sets.map((s) => (
+          <div class="product-cell" data-tags="all">
+            <article class="product-card set-card has-photo" data-tint={s.tint}>
+              <Img src={s.img} alt={s.name} class="product-card__img" />
+              <h3 class="product-card__name"><a href={s.href}>{s.name}</a></h3>
+            </article>
+          </div>
+        ))}
+      </div>
+    </section>
+
+  </div>
+</Base>

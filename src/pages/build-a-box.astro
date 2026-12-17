@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import Mascot from '../components/Mascot.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import { formatRM, pricing, softCookies, bottles } from '../lib/pricing';
+import { asset, mascot, thumb } from '../lib/images';
+import { getImage } from 'astro:assets';
+import site from '../data/site.json';
+
+const hug = await getImage({ src: mascot('hug'), width: 240, format: 'webp' });
+const thumbs = Object.fromEntries(await Promise.all([...softCookies, ...bottles].map(async (p) => [p.id, await thumb(p.image, 200)])));
+const crumbsLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+  { '@type': 'ListItem', position: 2, name: 'Build a Box', item: site.url + '/build-a-box' },
+] };
+---
+<Base title="Build Your Own Cookie Box — Mix 6 Cookies in Kota Kinabalu" description="Build a custom NOMS cookie box: pick any 6 soft cookies (RM45), make it a combo with a mini crunchy bottle, or mix a bottle set. Pickup in KK." og="build-a-box" jsonLd={[crumbsLd]}>
+  <section class="page-head page-head--panel builder-head">
+    <div class="container split">
+      <div>
+        <h1>Build your box</h1>
+        <p class="lead">Pick any flavours, repeat your favourites, and we'll have it boxed and ready for pickup. ★ specialty flavours add {formatRM(pricing.specialtySurchargeSen)} each.</p>
+      </div>
+      <div class="split__media"><Mascot pose="chef" class="mascot builder-mascot" eager sizes="(max-width: 900px) 200px, 320px" /></div>
+    </div>
+  </section>
+
+  <noscript>
+    <div class="container section--tight center"><p class="info-box">The box builder needs JavaScript. You can still <a href="/menu">browse the menu</a> and order on WhatsApp.</p></div>
+  </noscript>
+
+  <div class="container section--tight builder" data-builder>
+    <script type="application/json" id="builder-thumbs" set:html={JSON.stringify(thumbs)} />
+    <div class="builder__main">
+      <div class="mode-tabs" role="group" aria-label="What are you building?">
+        <button type="button" class="mode-tab" data-mode="box" aria-pressed="true"><Icon name="box" /> Cookie box</button>
+        <button type="button" class="mode-tab" data-mode="combo" aria-pressed="false"><Icon name="gift" /> Combo <span class="small">{formatRM(pricing.combo.priceSen)}</span></button>
+        <button type="button" class="mode-tab" data-mode="bottles" aria-pressed="false"><Icon name="sparkle" /> Bottle set <span class="small">{formatRM(pricing.bottleSet.priceSen)}</span></button>
+      </div>
+
+      <div class="size-picker" data-size-picker role="group" aria-label="Box size">
+        <span class="label">Box size:</span>
+        {pricing.boxes.map((b, i) => (
+          <button type="button" class="chip" data-size={b.size} aria-pressed={i === pricing.boxes.length - 1 ? 'true' : 'false'}>{b.size} pcs · {formatRM(b.priceSen)}</button>
+        ))}
+      </div>
+      <p class="mode-note" data-mode-note>Pick {pricing.boxes.at(-1)!.size} soft cookies. Repeats welcome!</p>
+
+      <section data-picker="cookie" aria-labelledby="pick-cookies-h">
+        <div class="section-title">
+          <h2 id="pick-cookies-h" class="h3-size">Choose your cookies</h2>
+          <button type="button" class="btn btn--secondary btn--small" data-surprise><Icon name="shuffle" /> Surprise me</button>
+        </div>
+        <div class="flavour-grid">
+          {softCookies.map((p) => (
+            <button type="button" class="flavour" data-pick={p.id} data-kind="cookie" data-tint={p.id} aria-disabled={p.available ? undefined : 'true'}
+              aria-label={`Add ${p.name}${p.specialty ? `, specialty, plus ${formatRM(pricing.specialtySurchargeSen)}` : ''}${p.available ? '' : ', sold out'}`}>
+              <Img src={p.image} alt="" class="flavour__img" />
+              <span class="flavour__name">{p.name}</span>
+              {p.specialty && <span class="flavour__extra">★ +{formatRM(pricing.specialtySurchargeSen)}</span>}
+              {!p.available && <span class="tag tag--soldout">Sold out</span>}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section data-picker="bottle" aria-labelledby="pick-bottles-h" hidden>
+        <div class="section-title">
+          <h2 id="pick-bottles-h" class="h3-size" data-bottle-heading>Choose your crunchy bottle</h2>
+          <button type="button" class="btn btn--secondary btn--small" data-surprise-bottles hidden><Icon name="shuffle" /> Surprise me</button>
+        </div>
+        <div class="flavour-grid">
+          {bottles.map((p) => (
+            <button type="button" class="flavour" data-pick={p.id} data-kind="bottle" data-tint={p.id} aria-disabled={p.available ? undefined : 'true'}
+              aria-label={`Add ${p.name} mini bottle${p.available ? '' : ', sold out'}`}>
+              <Img src={p.image} alt="" class="flavour__img" />
+              <span class="flavour__name">{p.name}</span>
+              {!p.available && <span class="tag tag--soldout">Sold out</span>}
+            </button>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <aside class="box-summary" aria-labelledby="your-box-h">
+      <div class="box-summary__head">
+        <h2 id="your-box-h" class="h3-size" data-summary-title>Your box</h2>
+        <button type="button" class="remove-btn" data-clear>Clear</button>
+      </div>
+      <ul class="slots" data-slots aria-label="Box slots"></ul>
+      <p class="slots-status" data-status aria-live="polite">0 of 6 filled</p>
+      <div class="box-complete" data-complete hidden>
+        <img src={hug.src} width="96" height="96" alt="" />
+        <p><strong>Box complete!</strong> <span>Looking delicious.</span></p>
+      </div>
+      <div class="box-total">
+        <span>Box total</span>
+        <span data-total aria-live="polite">{formatRM(pricing.boxes.at(-1)!.priceSen)}</span>
+      </div>
+      <button type="button" class="btn btn--primary btn--block" data-add-box disabled><Icon name="bag" /> Add box to bag</button>
+      <p class="small muted center" data-add-hint>Fill every slot to add it to your bag.</p>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/box-builder';
+</script>

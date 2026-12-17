@@ -1,0 +1,16 @@
+---
+import { formatRM, pricing } from '../lib/pricing';
+const box = (n: number) => pricing.boxes.find((b) => b.size === n);
+---
+<aside class="gift-card pricing-card" aria-labelledby="pricing-h">
+  <h2 id="pricing-h" class="h3-size">How pricing works</h2>
+  <ul class="pricing-list">
+    <li><strong>Single soft cookie</strong> <span>{formatRM(pricing.single.standardSen)}</span></li>
+    <li><strong>★ Specialty cookie</strong> <span>{formatRM(pricing.single.standardSen + pricing.specialtySurchargeSen)}</span></li>
+    {pricing.boxes.map((b) => <li><strong>Box of {b.size}</strong> <span>{formatRM(b.priceSen)}</span></li>)}
+    <li><strong>Combo: {pricing.combo.cookies} cookies + {pricing.combo.bottles} mini bottle</strong> <span>{formatRM(pricing.combo.priceSen)}</span></li>
+    <li><strong>Mini bottle set ({pricing.bottleSet.bottles} bottles)</strong> <span>{formatRM(pricing.bottleSet.priceSen)}</span></li>
+  </ul>
+  <p class="small">Each ★ specialty cookie adds {formatRM(pricing.specialtySurchargeSen)}, on its own or inside any box or combo. Mix any flavours, repeats welcome. No minimum order. Prices shown are in-store prices — delivery app prices may differ.</p>
+  {box(6) && <p class="small muted">Example: a box of 6 with one ★ Pistachio Dubai Kunafa = {formatRM(box(6)!.priceSen)} + {formatRM(pricing.specialtySurchargeSen)} = {formatRM(box(6)!.priceSen + pricing.specialtySurchargeSen)}.</p>}
+</aside>

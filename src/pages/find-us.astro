@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import OutletStatus from '../components/OutletStatus.astro';
+import HoursTable from '../components/HoursTable.astro';
+import Icon from '../components/Icon.astro';
+import { Picture } from 'astro:assets';
+import { asset } from '../lib/images';
+import outlets from '../data/outlets.json';
+import site from '../data/site.json';
+import { formatDateLong, formatTimeShort, toMinutes } from '../lib/dates';
+
+const dayNames: Record<string, string> = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+const outletLd = outlets.map((o) => ({
+  '@context': 'https://schema.org', '@type': 'Bakery', '@id': `${site.url}/find-us#${o.id}`,
+  name: `NOMS ${o.name}`, url: `${site.url}/find-us#${o.id}`, image: `${site.url}/brand/noms-logo.png`,
+  telephone: `+${site.whatsappNumber}`, priceRange: 'RM8–RM45', servesCuisine: 'Cookies',
+  address: { '@type': 'PostalAddress', streetAddress: o.address, addressLocality: 'Kota Kinabalu', addressRegion: 'Sabah', addressCountry: 'MY' },
+  geo: { '@type': 'GeoCoordinates', latitude: o.geo.lat, longitude: o.geo.lng },
+  hasMap: o.mapsUrl,
+  openingHoursSpecification: [
+    ...Object.entries(o.hours).flatMap(([d, ranges]) => (ranges as string[][]).map(([opens, closes]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${dayNames[d]}`, opens, closes }))),
+    ...Object.entries(o.specialHours).map(([date, ranges]) => (ranges as string[][]).length
+      ? { '@type': 'OpeningHoursSpecification', validFrom: date, validThrough: date, opens: (ranges as string[][])[0][0], closes: (ranges as string[][])[0][1] }
+      : { '@type': 'OpeningHoursSpecification', validFrom: date, validThrough: date, opens: '00:00', closes: '00:00' }),
+  ],
+  parentOrganization: { '@type': 'Organization', name: 'NOMS', url: site.url },
+}));
+const special = (o: (typeof outlets)[number]) => Object.entries(o.specialHours).map(([d, r]) => `${formatDateLong(d)}: ${(r as string[][]).length ? (r as string[][]).map(([a, b]) => `${formatTimeShort(toMinutes(a))} – ${formatTimeShort(toMinutes(b))}`).join(', ') : 'Closed'}`);
+---
+<Base title="Find Us — 4 Cookie Outlets in Kota Kinabalu, Open Now" description="NOMS cookie outlets at City Mall, Karamunsing, Riverson and ITCC in Kota Kinabalu. Live opening hours, directions and pickup orders." og="find-us" jsonLd={outletLd}>
+  <PageHead title="Find us in KK" lead="Four outlets, one very good smell. Live status below is in Kota Kinabalu time." />
+
+  <section class="container section--tight" aria-label="Outlets">
+    <div class="outlet-grid">
+      {outlets.map((o) => (
+        <article class="outlet-card" id={o.id} aria-labelledby={`${o.id}-h`}>
+          <a class="outlet-card__focus" href={`#${o.id}`}><Picture class="outlet-card__art" src={asset(`outlets/${o.id}.png`)} alt={`Line drawing of ${o.name}`} formats={['webp']} widths={[500, 1000]} sizes="(max-width: 760px) 80vw, 30vw" loading="lazy" decoding="async" /></a>
+          <h2 class="h3-size" id={`${o.id}-h`}><a class="outlet-card__focus" href={`#${o.id}`}>{o.name}</a></h2>
+          {o.placeholder && <span class="placeholder-flag">Placeholder address &amp; hours</span>}
+          <OutletStatus outlet={o} />
+          <address>{o.address}</address>
+          <HoursTable outlet={o} />
+          {special(o).length > 0 && (
+            <div class="small"><strong>Special hours:</strong><ul>{special(o).map((s) => <li>{s}</li>)}</ul></div>
+          )}
+          <div class="btn-row">
+            <a class="btn btn--secondary btn--small" href={o.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /> Get directions<span class="sr-only"> to {o.name} (opens Google Maps)</span></a>
+            <a class="btn btn--primary btn--small" href="/menu" data-pickup-outlet={o.id}><Icon name="bag" /> Order pickup here</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

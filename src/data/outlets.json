@@ -1,0 +1,262 @@
+[
+  {
+    "id": "city-mall",
+    "name": "City Mall",
+    "placeholder": true,
+    "address": "Lot G-XX, City Mall, Jalan Lintas, 88300 Kota Kinabalu, Sabah",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=NOMS+City+Mall+Kota+Kinabalu",
+    "geo": {
+      "lat": 5.9547,
+      "lng": 116.0959
+    },
+    "hours": {
+      "mon": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ]
+    },
+    "specialHours": {
+      "2026-12-25": [
+        [
+          "12:00",
+          "20:00"
+        ]
+      ],
+      "2027-02-06": []
+    },
+    "notes": "Placeholder address and hours — replace with real details."
+  },
+  {
+    "id": "karamunsing",
+    "name": "Karamunsing",
+    "placeholder": true,
+    "address": "Lot X, Karamunsing Complex, Jalan Tuaran, 88300 Kota Kinabalu, Sabah",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=NOMS+Karamunsing+Kota+Kinabalu",
+    "geo": {
+      "lat": 5.9862,
+      "lng": 116.0802
+    },
+    "hours": {
+      "mon": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ]
+    },
+    "specialHours": {
+      "2026-12-25": [
+        [
+          "12:00",
+          "20:00"
+        ]
+      ],
+      "2027-02-06": []
+    },
+    "notes": "Placeholder address and hours — replace with real details."
+  },
+  {
+    "id": "riverson",
+    "name": "Riverson",
+    "placeholder": true,
+    "address": "Lot X, Riverson Walk, Jalan Pantai Sembulan, 88100 Kota Kinabalu, Sabah",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=NOMS+Riverson+Kota+Kinabalu",
+    "geo": {
+      "lat": 5.9705,
+      "lng": 116.0675
+    },
+    "hours": {
+      "mon": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ]
+    },
+    "specialHours": {
+      "2026-12-25": [
+        [
+          "12:00",
+          "20:00"
+        ]
+      ],
+      "2027-02-06": []
+    },
+    "notes": "Placeholder address and hours — replace with real details."
+  },
+  {
+    "id": "itcc",
+    "name": "ITCC",
+    "placeholder": true,
+    "address": "Lot X, Imago/ITCC Penampang, Jalan Lintas, 89500 Penampang, Sabah",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=NOMS+ITCC+Kota+Kinabalu",
+    "geo": {
+      "lat": 5.9441,
+      "lng": 116.1067
+    },
+    "hours": {
+      "mon": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ]
+    },
+    "specialHours": {
+      "2026-12-25": [
+        [
+          "12:00",
+          "20:00"
+        ]
+      ],
+      "2027-02-06": []
+    },
+    "notes": "Placeholder address and hours — replace with real details."
+  }
+]

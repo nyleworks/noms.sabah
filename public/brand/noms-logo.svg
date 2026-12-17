@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="NOMS — One Bite Just Isn't Enough">
+<defs><mask id="bite"><rect width="512" height="512" fill="#fff"/><circle cx="250" cy="200" r="26" fill="#000"/><circle cx="268" cy="226" r="20" fill="#000"/></mask></defs>
+<circle cx="256" cy="256" r="250" fill="#8BCBBD"/>
+<text x="118" y="290" text-anchor="middle" font-family="Fredoka, Arial Rounded MT Bold, Arial, sans-serif" font-size="128" font-weight="700" fill="#FFFFFF">N</text>
+<g mask="url(#bite)"><circle cx="208" cy="246" r="52" fill="#E0A058" stroke="#FFFFFF" stroke-width="10"/><ellipse cx="191.4" cy="274.8" rx="4.7" ry="3.6" fill="#4A2015" transform="rotate(0 191.4 274.8)"/><ellipse cx="203.4" cy="225.2" rx="4.7" ry="3.6" fill="#4A2015" transform="rotate(33 203.4 225.2)"/><ellipse cx="241.2" cy="269.3" rx="4.7" ry="3.6" fill="#4A2015" transform="rotate(66 241.2 269.3)"/><ellipse cx="179.6" cy="249.7" rx="4.7" ry="3.6" fill="#4A2015" transform="rotate(99 179.6 249.7)"/><ellipse cx="218.7" cy="233.3" rx="4.7" ry="3.6" fill="#4A2015" transform="rotate(132 218.7 233.3)"/><ellipse cx="209.6" cy="281.8" rx="4.7" ry="3.6" fill="#4A2015" transform="rotate(165 209.6 281.8)"/></g>
+<text x="358" y="290" text-anchor="middle" font-family="Fredoka, Arial Rounded MT Bold, Arial, sans-serif" font-size="128" font-weight="700" fill="#FFFFFF">MS</text>
+<text x="256" y="360" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-size="30" font-weight="600" fill="#FFFFFF">One Bite Just Isn't Enough</text>
+</svg>

@@ -1,0 +1,5 @@
+{
+  "prerender": [
+    { "where": { "and": [ { "href_matches": "/*" }, { "not": { "href_matches": ["/*.json", "/*.png", "/*.xml", "/*.txt"] } }, { "not": { "selector_matches": "[target], [download], [data-no-prerender]" } } ] }, "eagerness": "moderate" }
+  ]
+}

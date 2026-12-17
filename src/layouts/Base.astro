@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import 'virtual:flavours.css';
+import site from '../data/site.json';
+import Header from '../components/Header.astro';
+import MenuDrawer from '../components/MenuDrawer.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import SearchOverlay from '../components/SearchOverlay.astro';
+import WaChat from '../components/WaChat.astro';
+import Footer from '../components/Footer.astro';
+import Marquee from '../components/Marquee.astro';
+import Icon from '../components/Icon.astro';
+import { waLink } from '../lib/whatsapp';
+
+interface Props {
+  title: string;
+  description: string;
+  og?: string; // key of a generated OG image in /og/<key>.png
+  jsonLd?: object[];
+  noindex?: boolean;
+  footerMarquee?: boolean;
+}
+const { title, description, og = 'home', jsonLd = [], noindex = false, footerMarquee = true } = Astro.props;
+const fullTitle = title.includes('NOMS') ? title : `${title} | NOMS Cookies Kota Kinabalu`;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), site.url).href;
+const ogImage = new URL(`/og/${og}.png`, site.url).href;
+// JSON-LD is a data block (never executed), so it is allowed under script-src 'self'.
+const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en-MY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#8EDBD2" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/noms-logo.png" />
+    <link rel="preload" href="/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin />
+    <noscript><link rel="stylesheet" href="/noscript.css" /></noscript>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NOMS" />
+    <meta property="og:locale" content="en_MY" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <slot name="head" />
+    {jsonLd.map((o) => <script type="application/ld+json" set:html={ld(o)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="announce" data-announce={site.announcement.id}>
+      <div class="announce__inner">
+        <a href={site.announcement.href}>{site.announcement.text}</a>
+      </div>
+      <button class="announce__close" type="button" aria-label="Dismiss announcement" data-announce-close>
+        <Icon name="close" />
+      </button>
+    </div>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    {footerMarquee && <Marquee words={['Baked in KK', 'Crumbs of joy', 'Pickup at 4 outlets', "One bite just isn't enough"]} variant="teal" />}
+    <Footer />
+    <button class="fab" type="button" aria-label="Chat with NOMS on WhatsApp" aria-haspopup="dialog">
+      <Icon name="whatsapp" />
+    </button>
+    <WaChat />
+    <MenuDrawer />
+    <CartDrawer />
+    <SearchOverlay />
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>

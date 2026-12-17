@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+interface Props { label: string; count: number }
+const { label, count } = Astro.props;
+---
+<div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label={label}>
+  <div class="carousel__track" data-track>
+    <slot />
+  </div>
+  <div class="carousel__controls">
+    <button class="carousel__btn" type="button" data-prev aria-label="Previous"><Icon name="arrowLeft" /></button>
+    <button class="carousel__btn" type="button" data-next aria-label="Next"><Icon name="arrowRight" /></button>
+  </div>
+</div>

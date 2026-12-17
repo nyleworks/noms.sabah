@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import outlets from '../data/outlets.json';
+import products from '../data/products.json';
+import site from '../data/site.json';
+import { LIMITS, waLink } from '../lib/whatsapp';
+import { mascot } from '../lib/images';
+import { getImage } from 'astro:assets';
+
+const types = ['Wedding', 'Birthday', 'Corporate', 'Booth/Pop-up', 'Other'];
+const packaging = ['Individual wrap', 'Gift box', 'Platter'];
+const flavours = [...new Set(products.map((p) => p.name + (p.type === 'crunchy-bottle' ? ' (mini bottle)' : '')))];
+const hug = await getImage({ src: mascot('hug'), width: 300, format: 'webp' });
+const crumbsLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+  { '@type': 'ListItem', position: 2, name: 'Event Orders', item: site.url + '/event-orders' },
+] };
+---
+<Base title="Event, Wedding & Corporate Cookie Orders in Kota Kinabalu" description="Custom cookies for weddings, birthdays, corporate gifts and booths in KK, Sabah. Send NOMS an event enquiry on WhatsApp — logo stickers, theme colours and gift boxes." og="event-orders" jsonLd={[crumbsLd]}>
+  <section class="page-head page-head--panel">
+    <div class="container split">
+      <div class="builder-head-text">
+        <h1>Event &amp; custom orders</h1>
+        <p class="lead">Tell us about your event and we'll reply on WhatsApp with flavours, packaging ideas and a quote. Big batches, logo stickers, theme colours — we're game.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="narrow section">
+    <noscript><p class="info-box">This form needs JavaScript to open WhatsApp. You can also <a href={waLink(site.whatsappNumber, 'Hi NOMS! I would like to ask about an event order.')}>message us on WhatsApp directly</a>.</p></noscript>
+
+    <form class="event-form" novalidate data-event-form>
+      <h2 class="h3-size">Your enquiry</h2>
+      <p class="small muted">Fields marked <span class="req">*</span> are required. Nothing is sent until WhatsApp opens and you press send there.</p>
+
+      <fieldset class="field" aria-describedby="ev-type-err">
+        <legend>Event type <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></legend>
+        <div class="chips">
+          {types.map((t) => <label class="chip"><input type="radio" name="eventType" value={t} required />{t}</label>)}
+        </div>
+        <p class="field__error" id="ev-type-err"></p>
+      </fieldset>
+
+      <div class="two">
+        <div class="field">
+          <label for="ev-date">Event date <span class="req" aria-hidden="true">*</span></label>
+          <input id="ev-date" name="eventDate" type="date" required aria-describedby="ev-date-hint ev-date-err" />
+          <p class="field__hint muted" id="ev-date-hint">Earliest is tomorrow; 1–2 weeks' notice is best for big orders.</p>
+          <p class="field__error" id="ev-date-err"></p>
+        </div>
+        <div class="field">
+          <label for="ev-qty">Quantity / guests</label>
+          <input id="ev-qty" name="quantity" type="text" maxlength={LIMITS.quantity} placeholder="e.g. ~100 cookies" />
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend>Flavours <span class="muted small">(pick any)</span></legend>
+        <div class="chips">
+          {flavours.map((f) => <label class="chip"><input type="checkbox" name="flavours" value={f} />{f}</label>)}
+          <label class="chip"><input type="checkbox" name="flavours" value="Surprise me" /><Icon name="shuffle" /> Surprise me</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Packaging</legend>
+        <div class="chips">
+          {packaging.map((p) => <label class="chip"><input type="radio" name="packaging" value={p} />{p}</label>)}
+        </div>
+      </fieldset>
+
+      <div class="two">
+        <div class="field">
+          <label for="ev-outlet">Pickup outlet <span class="req" aria-hidden="true">*</span></label>
+          <select id="ev-outlet" name="outlet" required aria-describedby="ev-outlet-err">
+            <option value="">Choose an outlet</option>
+            {outlets.map((o) => <option value={o.name}>{o.name}</option>)}
+          </select>
+          <p class="field__error" id="ev-outlet-err"></p>
+        </div>
+        <div class="field">
+          <label for="ev-budget">Budget (RM) <span class="muted small">(optional)</span></label>
+          <input id="ev-budget" name="budget" type="text" inputmode="numeric" maxlength={LIMITS.budget} placeholder="e.g. 500" aria-describedby="ev-budget-err" />
+          <p class="field__error" id="ev-budget-err"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ev-notes">Notes <span class="muted small">(logo stickers, theme colours, dietary needs…)</span></label>
+        <textarea id="ev-notes" name="notes" maxlength={LIMITS.eventNotes} aria-describedby="ev-notes-count"></textarea>
+        <p class="field__hint muted" id="ev-notes-count" data-counter-for="ev-notes" data-max={LIMITS.eventNotes}>0 / {LIMITS.eventNotes}</p>
+      </div>
+
+      <div class="field">
+        <label for="ev-name">Your name <span class="req" aria-hidden="true">*</span></label>
+        <input id="ev-name" name="name" type="text" autocomplete="name" maxlength={LIMITS.name} required aria-describedby="ev-name-err" />
+        <p class="field__error" id="ev-name-err"></p>
+      </div>
+
+      <button class="btn btn--primary btn--block" type="submit"><Icon name="whatsapp" /> Send enquiry via WhatsApp</button>
+    </form>
+
+    <div class="form-success" data-event-success hidden tabindex="-1">
+      <img src={hug.src} width="160" height="160" alt="The NOMS mascot hugging a big cookie" />
+      <h2 class="h3-size">Enquiry ready in WhatsApp!</h2>
+      <p>Press send in WhatsApp and we'll get back to you soon. <a href="#" data-event-resend target="_blank" rel="noopener">WhatsApp didn't open? Tap here.</a></p>
+      <button class="btn btn--secondary btn--small" type="button" data-event-again>Edit my enquiry</button>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import site from '../data/site.json';
+  import { addDays, kkNow } from '../lib/dates';
+  import { buildEventMessage, clean, LIMITS, waLink } from '../lib/whatsapp';
+
+  const form = document.querySelector<HTMLFormElement>('[data-event-form]')!;
+  const success = document.querySelector<HTMLElement>('[data-event-success]')!;
+  const tomorrow = addDays(kkNow().date, 1);
+  const date = form.elements.namedItem('eventDate') as HTMLInputElement;
+  date.min = tomorrow;
+
+  // Pre-fill the event type from ?type= (links from Seasonal, Pop-ups, etc.)
+  const pre = new URLSearchParams(location.search).get('type');
+  form.querySelectorAll<HTMLInputElement>('input[name="eventType"]').forEach((r) => { if (r.value === pre) r.checked = true; });
+
+  const setError = (id: string, msg: string, input?: Element | null) => {
+    const err = document.getElementById(id)!;
+    err.textContent = msg;
+    err.closest('.field')?.toggleAttribute('data-invalid', !!msg);
+    input?.setAttribute('aria-invalid', String(!!msg));
+  };
+
+  const notes = form.elements.namedItem('notes') as HTMLTextAreaElement;
+  const counter = document.querySelector<HTMLElement>('[data-counter-for="ev-notes"]')!;
+  notes.addEventListener('input', () => (counter.textContent = `${notes.value.length} / ${counter.dataset.max}`));
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const type = String(fd.get('eventType') ?? '');
+    const d = String(fd.get('eventDate') ?? '');
+    const outlet = String(fd.get('outlet') ?? '');
+    const name = clean(fd.get('name'), LIMITS.name);
+    const budget = String(fd.get('budget') ?? '').replace(/[\s,]|^RM/gi, '');
+    const problems: [string, string, Element | null][] = [
+      ['ev-type-err', type ? '' : 'Pick the kind of event.', form.querySelector('input[name="eventType"]')],
+      ['ev-date-err', !/^\d{4}-\d{2}-\d{2}$/.test(d) ? 'Choose your event date.' : d < tomorrow ? 'Events need at least a day’s notice — pick tomorrow or later.' : '', date],
+      ['ev-outlet-err', outlet ? '' : 'Choose where you’ll pick up.', form.elements.namedItem('outlet') as Element],
+      ['ev-budget-err', budget && !/^\d{1,7}(\.\d{1,2})?$/.test(budget) ? 'Budget should be a number, e.g. 500.' : '', form.elements.namedItem('budget') as Element],
+      ['ev-name-err', name ? '' : 'Tell us your name so we know who to reply to.', form.elements.namedItem('name') as Element],
+    ];
+    problems.forEach(([id, msg, input]) => setError(id, msg, input));
+    const first = problems.find(([, m]) => m);
+    if (first) { (first[2] as HTMLElement | null)?.focus(); return; }
+
+    const text = buildEventMessage({
+      eventType: type, eventDate: d, quantity: String(fd.get('quantity') ?? ''), flavours: fd.getAll('flavours').map(String),
+      packaging: String(fd.get('packaging') ?? ''), outlet, budget, notes: String(fd.get('notes') ?? ''), name,
+    });
+    const url = waLink(site.whatsappNumber, text);
+    document.querySelector<HTMLAnchorElement>('[data-event-resend]')!.href = url;
+    window.open(url, '_blank', 'noopener');
+    form.hidden = true;
+    success.hidden = false;
+    success.focus();
+  });
+  document.querySelector('[data-event-again]')!.addEventListener('click', () => {
+    success.hidden = true;
+    form.hidden = false;
+    form.querySelector<HTMLElement>('input, select')?.focus();
+  });
+  form.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name === 'eventType') setError('ev-type-err', '', t);
+    if (t.name === 'outlet' && t.value) setError('ev-outlet-err', '', t);
+    if (t.name === 'eventDate' && t.value >= tomorrow) setError('ev-date-err', '', t);
+  });
+</script>

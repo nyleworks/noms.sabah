@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { formatDateShort } from '../lib/dates';
+interface Props { event: { title: string; type: string; partner: { name: string; logo?: string }; venue: string; address: string; mapsUrl: string; startDate: string; endDate: string; dailyHours: string; description: string }; headingLevel?: 'h3' | 'h4' }
+const { event: e, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const dates = e.startDate === e.endDate ? formatDateShort(e.startDate) : `${formatDateShort(e.startDate)} – ${formatDateShort(e.endDate)} ${e.endDate.slice(0, 4)}`;
+const typeLabel = { 'pop-up': 'Pop-up', collab: 'Collab', bazaar: 'Bazaar' }[e.type] ?? e.type;
+const initials = e.partner.name.replace(/\(.*\)/, '').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+---
+<article class="note">
+  <span class="tag tag--new">{typeLabel}</span>
+  <H>{e.title}</H>
+  <div class="note__meta">
+    <span><Icon name="calendar" /> {dates}</span>
+    <span><Icon name="clock" /> {e.dailyHours} daily</span>
+    <span><Icon name="pin" /> {e.venue}</span>
+  </div>
+  <p>{e.description}</p>
+  <div class="note__partner">
+    {/* Partner logos are placeholders — add a file path in events.json when you have permission to use one. */}
+    <span class="partner-logo" aria-hidden="true">{initials}</span>
+    <span>With {e.partner.name}</span>
+  </div>
+  <p class="small"><a href={e.mapsUrl} target="_blank" rel="noopener">Get directions<span class="sr-only"> to {e.venue} (opens Google Maps)</span></a></p>
+</article>

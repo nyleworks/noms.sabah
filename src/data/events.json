@@ -1,0 +1,58 @@
+[
+  {
+    "id": "maxis-popup-suria-sabah-2026",
+    "title": "Maxis Pop-up",
+    "type": "pop-up",
+    "partner": { "name": "Maxis", "logo": "" },
+    "venue": "Suria Sabah Mall",
+    "address": "Suria Sabah Shopping Mall, 1 Jalan Tun Fuad Stephens, 88000 Kota Kinabalu, Sabah",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Suria+Sabah+Mall+Kota+Kinabalu",
+    "startDate": "2026-06-26",
+    "endDate": "2026-06-28",
+    "dailyHours": "11am – 9pm",
+    "description": "Our weekend pop-up with Maxis — fresh cookies, mini crunchy bottles and a few surprise flavours.",
+    "image": "placeholders/cookie-classic-og.svg"
+  },
+  {
+    "id": "sunset-bazaar-foh-sang-2026",
+    "title": "Sunset Bazaar",
+    "type": "bazaar",
+    "partner": { "name": "Sunset Bazaar", "logo": "" },
+    "venue": "Foh Sang Rooftop Carpark",
+    "address": "Foh Sang, Jalan Lintas, 88300 Kota Kinabalu, Sabah",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Foh+Sang+Kota+Kinabalu",
+    "startDate": "2026-06-26",
+    "endDate": "2026-06-28",
+    "dailyHours": "5pm – 11pm",
+    "description": "Cookies under the sunset. Find us among the food stalls on the rooftop all weekend.",
+    "image": "placeholders/cookie-biscoffee.svg"
+  },
+  {
+    "id": "placeholder-christmas-market-2026",
+    "title": "PLACEHOLDER: Christmas Market Pop-up",
+    "type": "pop-up",
+    "partner": { "name": "Partner name (placeholder)", "logo": "" },
+    "venue": "Venue to be confirmed",
+    "address": "Address to be confirmed, Kota Kinabalu",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kota+Kinabalu",
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-24",
+    "dailyHours": "10am – 10pm",
+    "description": "Placeholder event — replace with a real pop-up. Festive flavours and gift boxes.",
+    "image": "placeholders/cookie-red-velvet-cream-cheese.svg"
+  },
+  {
+    "id": "placeholder-cny-collab-2027",
+    "title": "PLACEHOLDER: CNY Collab Booth",
+    "type": "collab",
+    "partner": { "name": "Collab partner (placeholder)", "logo": "" },
+    "venue": "Venue to be confirmed",
+    "address": "Address to be confirmed, Kota Kinabalu",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kota+Kinabalu",
+    "startDate": "2027-01-29",
+    "endDate": "2027-01-31",
+    "dailyHours": "11am – 9pm",
+    "description": "Placeholder collab — replace with a real one. Limited CNY cookies made with a local partner.",
+    "image": "placeholders/cookie-pistachio-dubai-kunafa.svg"
+  }
+]

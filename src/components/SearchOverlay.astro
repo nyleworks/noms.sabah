@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog id="search-overlay" class="search" aria-label="Search the menu" data-drawer>
+  <div class="search__inner">
+    <form class="search__row" role="search" data-search-form>
+      <label for="search-input" class="sr-only">Search flavours</label>
+      <input id="search-input" class="search__input" type="search" placeholder="Search flavours, boxes, bottles…" autocomplete="off" maxlength="60" data-search-input />
+      <button class="close-btn" type="button" data-drawer-close aria-label="Close search"><Icon name="close" /></button>
+    </form>
+    <p class="sr-only" aria-live="polite" data-search-status></p>
+    <ul class="search__results" data-search-results></ul>
+  </div>
+</dialog>

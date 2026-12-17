@@ -1,0 +1,11 @@
+---
+// Server renders a neutral summary; the browser replaces it with the live Asia/Kuching status.
+import { formatTimeShort, toMinutes } from '../lib/dates';
+interface Props { outlet: { id: string; hours: Record<string, string[][]> } }
+const { outlet } = Astro.props;
+const days = Object.values(outlet.hours).map((r) => JSON.stringify(r));
+const same = days.every((d) => d === days[0]);
+const first = outlet.hours.mon?.[0];
+const label = same && first ? `Daily ${formatTimeShort(toMinutes(first[0]))} – ${formatTimeShort(toMinutes(first[1]))}` : 'See opening hours';
+---
+<span class="status" data-state="unknown" data-outlet-status={outlet.id} role="status">{label}</span>

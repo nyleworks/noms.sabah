@@ -1,0 +1,26 @@
+---
+import site from '../data/site.json';
+import Icon from './Icon.astro';
+const apps = [
+  { name: 'GrabFood', url: site.delivery.grabfood },
+  { name: 'Foodpanda', url: site.delivery.foodpanda },
+];
+---
+<div class="delivery">
+  <p class="label">Want it delivered?</p>
+  <div class="delivery__btns">
+    {apps.map((a) =>
+      a.url ? (
+        <a class="btn btn--secondary btn--small" href={a.url} target="_blank" rel="noopener">
+          <Icon name="bike" /> {a.name}
+        </a>
+      ) : (
+        // TODO: add GrabFood/Foodpanda store URL in src/data/site.json — the button activates automatically.
+        <a class="btn btn--secondary btn--small" href="#" aria-disabled="true" data-disabled-link title="Coming soon">
+          <Icon name="bike" /> {a.name} <span class="soon">Coming soon</span>
+        </a>
+      )
+    )}
+  </div>
+  <p class="delivery__note muted">Delivery app prices may differ from in-store prices.</p>
+</div>

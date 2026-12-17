@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import Marquee from '../components/Marquee.astro';
+import { Picture } from 'astro:assets';
+import { asset } from '../lib/images';
+import ProductCard from '../components/ProductCard.astro';
+import Carousel from '../components/Carousel.astro';
+import EventCard from '../components/EventCard.astro';
+import Reviews from '../components/Reviews.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import products from '../data/products.json';
+import outlets from '../data/outlets.json';
+import events from '../data/events.json';
+import site from '../data/site.json';
+import { formatRM, pricing } from '../lib/pricing';
+import { formatDateShort } from '../lib/dates';
+
+// The 10 soft cookies (not the bottles), cut out of their photos, for the falling-cookies Build-a-Box section.
+const homeProducts = products.filter((p) => !p.slug.startsWith('mini-bottle-'));
+const fallingCookies = products.filter((p) => p.type !== 'crunchy-bottle').map((p) => p.image.replace('products/', 'products/cutouts/').replace('.jpg', '.png'));
+const comingEvents = events.filter((e) => e.endDate >= new Date().toISOString().slice(0, 10)).sort((a, b) => a.startDate.localeCompare(b.startDate));
+const igTiles = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ id: `gooey-${n}`, image: `gooey/gooey-${n}.jpg` })); // Niekki's NOMS photos (17 Dec 2026)
+
+const orgLd = {
+  '@context': 'https://schema.org', '@type': ['Bakery', 'Organization'], '@id': `${site.url}/#org`, name: 'NOMS', slogan: site.tagline,
+  url: site.url, logo: `${site.url}/brand/noms-logo.png`, image: `${site.url}/og/home.png`, telephone: `+${site.whatsappNumber}`,
+  priceRange: 'RM8–RM45', servesCuisine: 'Cookies', areaServed: 'Kota Kinabalu, Sabah, Malaysia',
+  address: { '@type': 'PostalAddress', addressLocality: 'Kota Kinabalu', addressRegion: 'Sabah', addressCountry: 'MY' },
+  department: outlets.map((o) => ({ '@type': 'Bakery', name: `NOMS ${o.name}`, '@id': `${site.url}/find-us#${o.id}` })),
+};
+const badges = [
+  { t: 'Baked fresh daily', d: 'Small batches out of the oven every morning.', icon: '<svg viewBox="0 0 64 64" fill="none" stroke="#0D4A52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="18" width="44" height="36" rx="6" fill="#FFE1C4"/><rect x="18" y="28" width="28" height="18" rx="3" fill="#FFC48F"/><path d="M18 12c0-4 4-4 4-8M30 12c0-4 4-4 4-8M42 12c0-4 4-4 4-8"/></svg>' },
+  { t: 'Made in Sabah', d: 'Baked in Kota Kinabalu by a local team.', icon: '<svg viewBox="0 0 64 64" fill="none" stroke="#0D4A52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 50l16-26 8 10 10-18 18 34z" fill="#8EDBD2"/><path d="M34 22l6-6 4 6" fill="#fff"/><circle cx="48" cy="14" r="6" fill="#FFC48F"/></svg>' },
+  // TODO: confirm with client — do not claim halal certification unless certified.
+  { t: 'Halal-friendly ingredients', d: 'Placeholder — confirm wording with NOMS.', icon: '<svg viewBox="0 0 64 64" fill="none" stroke="#0D4A52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 40c0-18 14-30 36-30 0 22-12 36-30 36-4 0-6-2-6-6z" fill="#5CCABD"/><path d="M14 52c8-14 18-24 30-30"/></svg>' },
+  { t: 'Gift-ready', d: 'Boxes, ribbons and message cards on request.', icon: '<svg viewBox="0 0 64 64" fill="none" stroke="#0D4A52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="26" width="44" height="30" rx="4" fill="#f8d0da"/><rect x="6" y="18" width="52" height="10" rx="3" fill="#fff"/><path d="M32 18v38M32 18c-4-10-16-12-14-4s14 4 14 4zm0 0c4-10 16-12 14-4s-14 4-14 4z"/></svg>' },
+];
+---
+<Base title="NOMS — Soft-Baked Cookies in Kota Kinabalu, Sabah" description="One bite just isn't enough. NOMS bakes gooey soft cookies, Dubai kunafa cookies and crunchy cookie bottles in Kota Kinabalu. Build a box, order pickup on WhatsApp at 4 KK outlets." og="home" jsonLd={[orgLd]} footerMarquee={false}>
+
+  <!-- 2. Hero -->
+  <section class="hero hero--photo">
+    <Picture src={asset('photos/hero-stack.jpg')} alt="" formats={['avif', 'webp']} widths={[800, 1400, 2000]} sizes="100vw" class="hero__bg" loading="eager" fetchpriority="high" decoding="async" />
+    <svg class="doodle doodle--1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 5.6 4.4 9.2 10 10-5.6.8-9.2 4.4-10 10-.8-5.6-4.4-9.2-10-10 5.6-.8 9.2-4.4 10-10z" fill="currentColor"/></svg>
+    <svg class="doodle doodle--2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.3 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z" fill="currentColor"/></svg>
+    <svg class="doodle doodle--3" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="8" r="3" fill="currentColor"/><circle cx="16" cy="6" r="2" fill="currentColor"/><circle cx="13" cy="16" r="2.5" fill="currentColor"/></svg>
+    <span class="sticker hero__sticker hero__sticker--a">Baked in KK</span>
+    <span class="sticker sticker--white hero__sticker hero__sticker--b">Soft &amp; gooey</span>
+    <div class="container hero__inner">
+      <h1>One Bite Just Isn't Enough</h1>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/menu">Explore flavours</a>
+      </div>
+    </div>
+  </section>
+  <Marquee words={['Chewy', 'Gooey', 'Baked in KK', "One bite just isn't enough"]} />
+
+  <!-- 3. Flavour carousel -->
+  <section class="section home-flavours" aria-labelledby="flavours-h" data-reveal>
+    <div class="container section-title">
+      <div>
+        <h2 id="flavours-h">Crumbs of Joy, Every Flavour</h2>
+      </div>
+    </div>
+    <Carousel label="NOMS flavours" count={homeProducts.length}>
+      {homeProducts.map((p) => <div class="carousel__slide"><ProductCard product={p} /></div>)}
+    </Carousel>
+    <div class="home-flavours__cta"><a class="btn btn--teal" href="/menu">See the full menu</a></div>
+  </section>
+
+  <!-- 4. Build-a-Box teaser (revamp, Niekki 17 Dec 2026): huge headline, centred box, cookies that tumble in on scroll, huge CTA.
+       The box is a placeholder until Niekki supplies the real box art. -->
+  <section class="bab-drop" aria-labelledby="bab-h" data-bab-drop>
+    <div class="bab-drop__stage">
+    <div class="bab-drop__cookies" aria-hidden="true">
+      {fallingCookies.map((src) => <span class="bab-drop__drop"><Picture src={asset(src)} alt="" formats={['avif', 'webp']} widths={[240, 480]} sizes="(max-width: 760px) 50vw, 28vw" class="bab-drop__cookie" loading="lazy" decoding="async" /><Picture src={asset(src.replace('cutouts/cookie-', 'crumbs/crumbs-'))} alt="" formats={['webp']} widths={[360, 720]} sizes="(max-width: 760px) 80vw, 45vw" class="bab-drop__crumbs" loading="lazy" decoding="async" /></span>)}
+    </div>
+    <div class="container bab-drop__inner">
+      <h2 id="bab-h" class="bab-drop__title">Your box of cookies is waiting</h2>
+      <Picture src={asset('brand/box-6-stack.png')} alt="Three NOMS cookie boxes, the top one open with six cookies inside" formats={['avif', 'webp']} widths={[640, 1200]} sizes="(max-width: 760px) 92vw, 60vw" class="bab-drop__box" loading="lazy" decoding="async" />
+    </div>
+    </div>
+  </section>
+  <!-- Start building sits on the seam between Build-a-Box and Our Story (Niekki, 17 Dec 2026) -->
+  <div class="bab-cta-seam"><a class="btn btn--primary bab-drop__cta" href="/build-a-box"><Icon name="box" /> Start building</a></div>
+
+  <!-- 9. Brand story -->
+  <section class="panel panel--mint section story-band" aria-labelledby="story-h" data-reveal>
+    <div class="container split split--reverse">
+      <div class="split__media story-figures">
+        <Img src="brand/mascot-hug.png" alt="The NOMS mascot hugging a cookie" class="story-mascot" />
+      </div>
+      <div>
+        <h2 id="story-h">Baked with Lots and Lots of Love</h2>
+        <a class="btn btn--secondary" href="/about">Read our story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Outlets (Niekki, 17 Dec 2026): each mall's line drawing on its own, no card or border, in two staggered columns -->
+  <section class="section outlets-free" aria-labelledby="outlets-h" data-reveal>
+    <div class="container">
+      <h2 id="outlets-h" class="center">Find NOMS Around KK</h2>
+      <div class="outlets-free__grid">
+        {outlets.map((o) => (
+          <article class="outlet-free" id={`outlet-${o.id}`}>
+            <a href={`/find-us#${o.id}`} class="outlet-free__art"><Picture src={asset(`outlets/${o.id}.png`)} alt={`Line drawing of ${o.name}`} formats={['webp']} widths={[700, 1400]} sizes="(max-width: 760px) 92vw, 45vw" loading="lazy" decoding="async" /></a>
+            <h3 class="outlet-free__name"><a href={`/find-us#${o.id}`}>{o.name}</a></h3>
+            <a class="outlet-free__dir" href={o.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /> Directions</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Reviews (Niekki 17 Dec 2026): cookie-board photo background with a slight tint, solid pink/mint/orange cards peeking at both screen edges -->
+  <section class="section reviews-band" aria-labelledby="reviews-h" data-reveal>
+    <Picture src={asset('photos/reviews-board.jpg')} alt="" formats={['avif', 'webp']} widths={[800, 1400, 2000]} sizes="100vw" class="reviews-band__bg" loading="lazy" decoding="async" />
+    <h2 id="reviews-h" class="center">Certified Crumb-Worthy</h2>
+    <Reviews />
+  </section>
+
+  <!-- 11. Instagram -->
+  <section class="container section--tight center" aria-labelledby="ig-h" data-reveal>
+    <h2 id="ig-h">Daily Doses of Gooey</h2>
+    <div class="ig-marquee">
+      <div class="ig-grid">
+        {[0, 1].map((copy) => igTiles.map((p, i) => (
+          <div class="ig-tile" data-tint={p.id} aria-hidden={copy ? 'true' : undefined}>
+            <Img src={p.image} alt="" />
+          </div>
+        )))}
+      </div>
+    </div>
+    <p class="ig-handle">Follow us <span>@{site.instagramHandle}</span></p>
+    <div class="ig-social">
+      <a class="social-btn" role="img" aria-label="Instagram"><Icon name="instagram" /></a>
+      <a class="social-btn" role="img" aria-label="TikTok"><Icon name="tiktok" /></a>
+      <a class="social-btn" role="img" aria-label="Facebook"><Icon name="facebook" /></a>
+    </div>
+  </section>
+
+  <!-- 12. Second marquee -->
+  <Marquee words={['Crumbs of joy', 'Fresh from the oven', 'Made in Sabah', 'Treat yourself']} variant="pink" reverse />
+
+</Base>
+
+<script>
+  import { bucketEvents } from '../lib/schedule';
+  // Show the next 3 current/upcoming events (KK date), hide anything that has ended since the last deploy.
+  const wraps = [...document.querySelectorAll<HTMLElement>('[data-home-events] [data-event]')];
+  const b = bucketEvents(wraps.map((el) => ({ el, startDate: el.dataset.start!, endDate: el.dataset.end! })));
+  const show = [...b.now, ...b.upcoming].slice(0, 3);
+  wraps.forEach((w) => (w.hidden = !show.some((s) => s.el === w)));
+  const empty = document.querySelector<HTMLElement>('[data-home-events-empty]');
+  if (empty) empty.hidden = show.length > 0;
+</script>

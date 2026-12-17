@@ -1,0 +1,196 @@
+[
+  {
+    "id": "pistachio-dubai-kunafa",
+    "slug": "pistachio-dubai-kunafa",
+    "name": "Pistachio Dubai Kunafa",
+    "type": "soft",
+    "specialty": true,
+    "color": "#CFE8B8",
+    "shortDescription": "Crispy kunafa and pistachio cream tucked into a gooey cookie.",
+    "description": "Our showstopper. A brown-butter dough wrapped around toasted kunafa threads and silky pistachio cream, finished with a drizzle of chocolate. Crunchy, chewy and a little bit extra — exactly how we like it.",
+    "image": "products/cookie-pistachio-dubai-kunafa.jpg",
+    "tags": [
+      "bestseller"
+    ],
+    "available": true,
+    "seoDescription": "Pistachio Dubai Kunafa cookie in Kota Kinabalu — kunafa and pistachio cream in a soft-baked NOMS cookie. Pickup at 4 KK outlets."
+  },
+  {
+    "id": "classic-og",
+    "slug": "classic-og-brown-butter-choc-chip",
+    "name": "Classic OG / Brown Butter Choc Chip",
+    "type": "soft",
+    "specialty": false,
+    "color": "#F3D6A8",
+    "shortDescription": "Nutty brown butter, puddles of dark chocolate. The one that started it all.",
+    "description": "The cookie we'd bring to a desert island. Brown butter for toffee-ish depth, chunks of dark chocolate that melt into puddles and a pinch of flaky salt on top.",
+    "image": "products/cookie-classic-og.jpg",
+    "tags": [
+      "bestseller"
+    ],
+    "available": true,
+    "seoDescription": "Brown butter chocolate chip cookie in Kota Kinabalu, baked fresh daily by NOMS. Pickup in KK or order for events."
+  },
+  {
+    "id": "red-velvet-cream-cheese",
+    "slug": "red-velvet-cream-cheese",
+    "name": "Red Velvet Cream Cheese",
+    "type": "soft",
+    "specialty": false,
+    "color": "#F7C3BE",
+    "shortDescription": "Cocoa-kissed red velvet with a tangy cream cheese heart.",
+    "description": "Soft red velvet dough with a gentle cocoa note, hiding a centre of tangy cream cheese filling. Pretty enough for gifting, too good to share.",
+    "image": "products/cookie-red-velvet-cream-cheese.jpg",
+    "tags": [],
+    "available": true,
+    "seoDescription": "Red velvet cream cheese cookie in Kota Kinabalu — soft-baked by NOMS. Pickup at City Mall, Karamunsing, Riverson or ITCC."
+  },
+  {
+    "id": "triple-chocolate-smores",
+    "slug": "triple-chocolate-smores",
+    "name": "Triple Chocolate S'mores",
+    "type": "soft",
+    "specialty": true,
+    "color": "#D9C2B0",
+    "shortDescription": "Three chocolates, toasted marshmallow and a graham crunch.",
+    "description": "Dark, milk and white chocolate in one chewy cocoa dough, crowned with a toasted marshmallow and graham crumbs. Campfire vibes, no campfire required.",
+    "image": "products/cookie-triple-chocolate-smores.jpg",
+    "tags": [
+      "new"
+    ],
+    "available": true,
+    "seoDescription": "Triple chocolate s'mores cookie in KK — toasted marshmallow and three chocolates by NOMS, Kota Kinabalu."
+  },
+  {
+    "id": "sea-salt-choco-crunch",
+    "slug": "sea-salt-choco-crunch",
+    "name": "Sea Salt Choco Crunch",
+    "type": "soft",
+    "specialty": false,
+    "color": "#C9E6EE",
+    "shortDescription": "Crunchy chocolate bits and a sprinkle of sea salt.",
+    "description": "A chewy vanilla dough packed with crunchy chocolate pieces and finished with sea salt flakes, so every bite flips between sweet and salty.",
+    "image": "products/cookie-sea-salt-choco-crunch.jpg",
+    "tags": [],
+    "available": true,
+    "seoDescription": "Sea salt chocolate crunch cookie, baked fresh in Kota Kinabalu by NOMS."
+  },
+  {
+    "id": "blackout-cocoa-crunch",
+    "slug": "blackout-cocoa-crunch",
+    "name": "Blackout Cocoa Crunch",
+    "type": "soft",
+    "specialty": false,
+    "color": "#CBBFD9",
+    "shortDescription": "Deep, dark cocoa dough with a crunchy cocoa crumble.",
+    "description": "For the dark-chocolate devotees. Black cocoa dough, crunchy cocoa crumble and chocolate chunks. Lights out, flavour on.",
+    "image": "products/cookie-blackout-cocoa-crunch.jpg",
+    "tags": [],
+    "available": true,
+    "seoDescription": "Blackout cocoa crunch cookie — dark chocolate cookie in Kota Kinabalu by NOMS."
+  },
+  {
+    "id": "matcha",
+    "slug": "matcha",
+    "name": "Matcha",
+    "type": "soft",
+    "specialty": false,
+    "color": "#D6EBC1",
+    "shortDescription": "Earthy matcha with creamy white chocolate.",
+    "description": "Grassy, gently bitter matcha balanced with creamy white chocolate chunks. Calm and cosy in cookie form.",
+    "image": "products/cookie-matcha.jpg",
+    "tags": [],
+    "available": true,
+    "seoDescription": "Matcha white chocolate cookie in Kota Kinabalu, soft-baked by NOMS."
+  },
+  {
+    "id": "raspberry-cheesecake",
+    "slug": "raspberry-cheesecake",
+    "name": "Raspberry Cheesecake",
+    "type": "soft",
+    "specialty": false,
+    "color": "#F9CFDA",
+    "shortDescription": "Tart raspberry swirls and a cheesecake centre.",
+    "description": "A buttery dough streaked with tart raspberry and filled with cheesecake cream, finished with a buttery crumble. Like a slice of cheesecake you can hold.",
+    "image": "products/cookie-raspberry-cheesecake.jpg",
+    "tags": [],
+    "available": true,
+    "seoDescription": "Raspberry cheesecake cookie in KK by NOMS — pickup at four Kota Kinabalu outlets."
+  },
+  {
+    "id": "biscoffee",
+    "slug": "biscoffee",
+    "name": "Biscoffee",
+    "type": "soft",
+    "specialty": false,
+    "color": "#EBCB9F",
+    "shortDescription": "Caramelised biscuit spread with a hint of coffee.",
+    "description": "Spiced biscuit spread folded into a caramel dough with a whisper of coffee, topped with crushed biscuit. Your teh tarik's new best friend.",
+    "image": "products/cookie-biscoffee.jpg",
+    "tags": [
+      "bestseller"
+    ],
+    "available": true,
+    "seoDescription": "Biscoff coffee cookie in Kota Kinabalu by NOMS. Soft-baked daily, pickup in KK."
+  },
+  {
+    "id": "mili-dinosaur",
+    "slug": "mili-dinosaur",
+    "name": "Mili Dinosaur",
+    "type": "soft",
+    "specialty": false,
+    "color": "#E3D2BE",
+    "shortDescription": "Malted chocolate dough loaded with malt powder crunch.",
+    "description": "A nostalgic mamak-stall favourite turned cookie: malted chocolate dough, a heavy snowfall of malt powder and crunchy malt balls.",
+    "image": "products/cookie-mili-dinosaur.jpg",
+    "tags": [
+      "limited"
+    ],
+    "available": true,
+    "seoDescription": "Milo dinosaur style malted chocolate cookie in Kota Kinabalu by NOMS."
+  },
+  {
+    "id": "bottle-sea-salt-choco-crunch",
+    "slug": "mini-bottle-sea-salt-choco-crunch",
+    "name": "Sea Salt Choco Crunch",
+    "type": "crunchy-bottle",
+    "specialty": false,
+    "color": "#C9E6EE",
+    "shortDescription": "Bite-size crunchy cookies with chocolate and sea salt, in a mini bottle.",
+    "description": "Tiny, crunchy, very poppable. Mini chocolate chip cookies with a sea salt finish, packed in a shareable bottle.",
+    "image": "products/bottle-sea-salt-choco-crunch.jpg",
+    "tags": [],
+    "available": true,
+    "seoDescription": "Mini crunchy cookie bottle — sea salt chocolate — by NOMS, Kota Kinabalu. Sold as a set of 2 or in a combo."
+  },
+  {
+    "id": "bottle-blackout-cocoa-crunch",
+    "slug": "mini-bottle-blackout-cocoa-crunch",
+    "name": "Blackout Cocoa Crunch",
+    "type": "crunchy-bottle",
+    "specialty": false,
+    "color": "#CBBFD9",
+    "shortDescription": "Dark cocoa mini crunch cookies in a mini bottle.",
+    "description": "Our blackout cocoa dough, baked small and crisp. Pour a handful, then another, then another.",
+    "image": "products/bottle-blackout-cocoa-crunch.jpg",
+    "tags": [],
+    "available": true,
+    "seoDescription": "Mini crunchy dark cocoa cookie bottle by NOMS in Kota Kinabalu."
+  },
+  {
+    "id": "bottle-macadamia-white-choc-crunch",
+    "slug": "mini-bottle-macadamia-white-choc-crunch",
+    "name": "Macadamia White Choc Crunch",
+    "type": "crunchy-bottle",
+    "specialty": false,
+    "color": "#F2E6C9",
+    "shortDescription": "Buttery macadamia and white chocolate mini crunchies.",
+    "description": "Toasty macadamia nuts and creamy white chocolate in crisp little bites. Dangerously snackable.",
+    "image": "products/bottle-macadamia-white-choc-crunch.jpg",
+    "tags": [
+      "new"
+    ],
+    "available": true,
+    "seoDescription": "Macadamia white chocolate mini crunchy cookie bottle by NOMS, Kota Kinabalu."
+  }
+]

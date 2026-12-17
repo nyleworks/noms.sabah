@@ -1,0 +1,26 @@
+---
+import Mascot from './Mascot.astro';
+interface Props {
+  title: string;
+  lead?: string;
+  mascot?: 'wave' | 'chef' | 'hug' | 'jump' | 'wink';
+  panel?: boolean;
+  crumbs?: { name: string; href: string }[];
+}
+const { title, lead, mascot, panel = true, crumbs } = Astro.props;
+---
+<section class:list={['page-head', { 'page-head--panel': panel }]}>
+  <div class="narrow">
+    {crumbs && (
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          {crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+        </ol>
+      </nav>
+    )}
+    {mascot && <Mascot pose={mascot} class="page-head__mascot float" eager sizes="240px" />}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

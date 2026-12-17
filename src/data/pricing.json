@@ -1,0 +1,10 @@
+{
+  "single": { "standardSen": 800 },
+  "specialtySurchargeSen": 200,
+  "boxes": [
+    { "size": 6, "priceSen": 4500, "name": "Build-a-Box (6 pcs)" }
+  ],
+  "combo": { "cookies": 6, "bottles": 1, "priceSen": 2500, "name": "Combo: Box (6 pcs) + Bottle" },
+  "bottleSet": { "bottles": 2, "priceSen": 2400, "name": "Mini Bottle Crunchy Cookie Set" },
+  "singleBottleSen": null
+}

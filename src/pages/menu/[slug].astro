@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Carousel from '../../components/Carousel.astro';
+import DeliveryButtons from '../../components/DeliveryButtons.astro';
+import products from '../../data/products.json';
+import site from '../../data/site.json';
+import { asset } from '../../lib/images';
+import { formatRM, pricing, singlePriceSen, type Product } from '../../lib/pricing';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+const { product: p } = Astro.props as { product: Product };
+const isBottle = p.type === 'crunchy-bottle';
+const priceSen = isBottle ? pricing.bottleSet.priceSen : singlePriceSen(p.id)!;
+const url = `${site.url}/menu/${p.slug}`;
+const typeLabel = isBottle ? 'Mini crunchy cookie bottle' : 'Soft-baked cookie';
+const gallery = [p.image]; // real photo only (Niekki, 17 Dec 2026: minimal pages, photo fills the card)
+const related = [...products.filter((x) => x.id !== p.id && x.type === p.type), ...products.filter((x) => x.type !== p.type)].slice(0, 8);
+const add = isBottle ? { kind: 'bottleSet', bottles: [p.id, p.id] } : { kind: 'single', productId: p.id };
+
+const productLd = {
+  '@context': 'https://schema.org', '@type': 'Product', name: `${p.name}${isBottle ? ' — mini crunchy cookie bottle' : ' cookie'}`,
+  description: p.description, image: new URL(asset(p.image).src, site.url).href, sku: p.id, brand: { '@type': 'Brand', name: 'NOMS' },
+  offers: {
+    '@type': 'Offer', url, priceCurrency: 'MYR', price: (priceSen / 100).toFixed(2),
+    availability: p.available ? 'https://schema.org/InStoreOnly' : 'https://schema.org/SoldOut',
+    ...(isBottle ? { description: `Set of ${pricing.bottleSet.bottles} bottles` } : {}),
+  },
+};
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Menu', href: '/menu' }, { name: p.name, href: `/menu/${p.slug}` }];
+const crumbsLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: site.url + (c.href === '/' ? '/' : c.href) })) };
+---
+<Base title={`${p.name} ${isBottle ? 'Mini Crunchy Cookie Bottle' : 'Cookie'} — Kota Kinabalu`} description={p.seoDescription} og={`product-${p.slug}`} jsonLd={[productLd, crumbsLd]}>
+  <div class="container product">
+    <div class="gallery">
+      <div class="gallery__main product-card has-photo" data-tint={p.id} tabindex="0" role="region" aria-label={`${p.name} pictures`}>
+        {gallery.map((g, i) => <div id={`pic-${i + 1}`}><Img src={g} alt={i === 0 ? p.name : `${p.name} packaging idea (placeholder)`} eager={i === 0} /></div>)}
+      </div>
+      {gallery.length > 1 && <div class="gallery__thumbs">
+        {gallery.map((g, i) => <a href={`#pic-${i + 1}`} aria-label={`Show picture ${i + 1}`}><Img src={g} alt="" /></a>)}
+      </div>}
+    </div>
+
+    <div class="product__info">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol>
+      </nav>
+      <div class="btn-row">
+        {!p.available && <span class="tag tag--soldout">Sold out</span>}
+        {p.specialty && <span class="tag tag--specialty">★ Specialty</span>}
+        {p.tags.filter((t) => t !== 'bestseller').map((t) => <span class={`tag tag--${t}`}>{t}</span>)}
+        <span class="tag tag--new">{typeLabel}</span>
+      </div>
+      <h1>{p.name}{p.specialty && <span aria-label=" (specialty)"> ★</span>}</h1>
+      <p class="product__price">{formatRM(priceSen)} <span class="small">{isBottle ? `for a set of ${pricing.bottleSet.bottles} bottles` : 'each'}</span></p>
+      {p.specialty && <p class="small">Specialty flavour: {formatRM(pricing.specialtySurchargeSen)} more than our standard cookies, on its own or in any box.</p>}
+      <p class="lead">{p.shortDescription}</p>
+      <p>{p.description}</p>
+
+      {isBottle ? (
+        <div class="info-box">
+          <p><strong>How to buy:</strong> mini bottles come as a set of {pricing.bottleSet.bottles} ({formatRM(pricing.bottleSet.priceSen)}, mix any flavours) or 1 bottle in a Combo with 2 soft cookies ({formatRM(pricing.combo.priceSen)}).</p>
+          {/* TODO: confirm single bottle price — see TODO-CONTENT.md */}
+        </div>
+      ) : null}
+
+      <div class="product__buy">
+        {p.available ? (
+          <>
+            {!isBottle && (
+              <div class="stepper" data-stepper role="group" aria-label="Quantity">
+                <button type="button" data-step="-1" aria-label="Decrease quantity"><Icon name="minus" /></button>
+                <label class="sr-only" for="qty">Quantity</label>
+                <input id="qty" type="number" inputmode="numeric" min="1" max="99" value="1" />
+                <button type="button" data-step="1" aria-label="Increase quantity"><Icon name="plus" /></button>
+              </div>
+            )}
+            <button class="btn btn--primary" type="button" data-add={JSON.stringify(add)} data-qty-from={isBottle ? undefined : '#qty'}>
+              <Icon name="bag" /> {isBottle ? 'Add set of 2 to bag' : 'Add to bag'}
+            </button>
+          </>
+        ) : (
+          <button class="btn btn--secondary" type="button" disabled>Sold out — back soon</button>
+        )}
+      </div>
+      <div class="btn-row">
+        {isBottle ? (
+          <>
+            <a class="btn btn--teal btn--small" href={`/build-a-box?mode=bottles&pick=${p.id}`}><Icon name="box" /> Mix a bottle set</a>
+            <a class="btn btn--secondary btn--small" href={`/build-a-box?mode=combo&bottle=${p.id}`}>Make it a combo</a>
+          </>
+        ) : p.available ? (
+          <a class="btn btn--teal btn--small" href={`/build-a-box?pick=${p.id}`}><Icon name="box" /> Build a box with this</a>
+        ) : null}
+      </div>
+      <div class="info-box">
+        <p class="small"><strong>Pickup only via WhatsApp</strong> at City Mall, Karamunsing, Riverson or ITCC — earliest tomorrow. Big or event order? <a href="/event-orders">Send an event enquiry</a>.</p>
+        <DeliveryButtons />
+      </div>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="related-h">
+    <div class="container"><h2 id="related-h">You might also like</h2></div>
+    <Carousel label="More flavours" count={related.length}>
+      {related.map((r) => <div class="carousel__slide"><ProductCard product={r} /></div>)}
+    </Carousel>
+  </section>
+</Base>

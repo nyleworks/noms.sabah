@@ -1,0 +1,18 @@
+---
+import reviews from '../data/reviews.json';
+---
+<div class="reviews" data-reviews role="region" aria-roledescription="carousel" aria-label="Customer reviews">
+  <div class="reviews__track" data-track>
+    {reviews.map((r, i) => (
+      <figure class="review" aria-roledescription="slide" aria-label={`${i + 1} of ${reviews.length}`}>
+        <div class="review__stars" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}</div>
+        <blockquote><p>{r.text}</p></blockquote>
+        <figcaption>— {r.name}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="dots">
+    {reviews.map((_, i) => <button class="dot" type="button" data-dot aria-label={`Show review ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
+    <button class="remove-btn" type="button" data-pause aria-pressed="false">Pause</button>
+  </div>
+</div>

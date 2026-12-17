@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import Header from './Header.astro';
+import site from '../data/site.json';
+import { asset, thumb } from '../lib/images';
+const path = Astro.url.pathname;
+// Top drop-down menu: page links as block buttons on the left, big category cards on the right.
+const cats = [
+  { label: 'Soft Cookies', href: '/menu#soft', tint: 'classic-og', img: await thumb('photos/menu-soft-cookies.jpg', 340), photo: true },
+  { label: 'Crunchy Bottles', href: '/menu#crunchy', tint: 'bottle-sea-salt-choco-crunch', img: await thumb('photos/menu-crunchy-bottles.jpg', 340), photo: true },
+  { label: 'Boxes & Sets', href: '/menu#boxes', tint: 'raspberry-cheesecake', img: await thumb('photos/boxes-sets.jpg', 340), photo: true },
+];
+const links = [
+  { href: '/build-a-box', label: 'Build a Box' },
+  { href: '/pop-ups', label: 'Pop-ups' },
+  { href: '/event-orders', label: 'Event Orders' },
+];
+---
+<dialog id="menu-drawer" class="drawer menu-panel" aria-label="Site menu" data-drawer>
+  <Header inMenu />
+  <nav class="menu-panel__body" aria-label="Main">
+    <ul class="menu-links">
+      {links.map((l) => <li><a class="menu-link" href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>)}
+    </ul>
+    <div class="menu-social">
+      <a class="social-btn" role="img" aria-label="Instagram"><Icon name="instagram" /></a>
+      <a class="social-btn" role="img" aria-label="TikTok"><Icon name="tiktok" /></a>
+      <a class="social-btn" role="img" aria-label="Facebook"><Icon name="facebook" /></a>
+    </div>
+    <ul class="menu-cards">
+      {cats.map((c) => (
+        <li>
+          <a class="menu-card" href={c.href} data-tint={c.tint}>
+            <img src={c.img} width="160" height="160" alt="" loading="lazy" decoding="async" class="is-photo" />
+            <span>{c.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</dialog>

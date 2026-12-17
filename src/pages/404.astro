@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Mascot from '../components/Mascot.astro';
+---
+<Base title="Page not found" description="This page crumbled. Head back to the NOMS menu." noindex>
+  <section class="page-head page-head--panel">
+    <div class="narrow center">
+      <Mascot pose="wave" class="page-head__mascot" eager sizes="240px" />
+      <h1>Oops, this page crumbled</h1>
+      <p class="lead">We looked everywhere — under the cooling racks, inside the jars — but this page isn't here.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="/menu">See the menu</a><a class="btn btn--secondary" href="/">Back home</a></div>
+    </div>
+  </section>
+</Base>

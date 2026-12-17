@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import site from '../data/site.json';
+const crumbsLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+  { '@type': 'ListItem', position: 2, name: 'About', item: site.url + '/about' },
+] };
+const story = [
+  { when: 'Early October 2023', title: 'Doors open at City Mall', text: "NOMS! opened its first outlet on the Ground Floor of City Mall, Kota Kinabalu, in the former Daily Fresh lot near Uncle Bob's and Aunty Bren. Thick, soft-baked cookies caught on fast, with early favourites like Red Velvet Cream Cheese, Raspberry Cheesecake, Matcha, Biscoffee and the bottled Blackout Sea Salt Cocoa Crunch." },
+  { when: '2024', title: 'KK starts talking', text: 'Word of mouth and social media reviews across Kota Kinabalu built our name as a go-to local spot for soft cookies and gift boxes.' },
+  { when: '2025', title: 'Growing across KK', text: "We opened at Kompleks Karamunsing too, with around 13 soft-cookie flavours, and were highlighted locally as Sabah's first dedicated soft-cookie shop." },
+  { when: '2026', title: 'Still baking, still growing', text: 'You can find us at our mall outlets and on foodpanda (City Mall), with classics like Brown Butter Choc Chip and Matcha alongside newer favourites such as Pistachio Kunafa.' },
+];
+---
+<Base title="About NOMS — A Kota Kinabalu Cookie Story" description="Meet NOMS, the Kota Kinabalu bakery behind gooey soft cookies, Dubai kunafa cookies and crunchy cookie bottles. Baked fresh daily in Sabah." og="about" jsonLd={[crumbsLd]}>
+  <PageHead title="How We Started" />
+
+  <section class="container section timeline-wrap" aria-label="The NOMS story" data-reveal>
+    <ol class="timeline">
+      {story.map((e, i) => (
+        <li class="timeline__item" data-side={i % 2 ? 'right' : 'left'}>
+          <span class="timeline__dot" aria-hidden="true"></span>
+          <article class="timeline__card" data-tint={`tl-${i + 1}`}>
+            <p class="timeline__when">{e.when}</p>
+            <h2 class="timeline__title">{e.title}</h2>
+            <p>{e.text}</p>
+          </article>
+        </li>
+      ))}
+    </ol>
+    <div class="btn-row timeline__cta"><a class="btn btn--primary" href="/menu">Taste the lineup</a><a class="btn btn--secondary" href="/find-us">Visit an outlet</a></div>
+  </section>
+</Base>

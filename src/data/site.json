@@ -1,0 +1,23 @@
+{
+  "name": "NOMS",
+  "tagline": "One Bite Just Isn't Enough",
+  "url": "https://www.noms.example",
+  "whatsappNumber": "60XXXXXXXXXX",
+  "instagramHandle": "noms.sabah",
+  "social": {
+    "instagram": "https://www.instagram.com/noms.kk/",
+    "tiktok": "https://www.tiktok.com/@noms.kk",
+    "facebook": "https://www.facebook.com/noms.kk"
+  },
+  "delivery": {
+    "grabfood": "",
+    "foodpanda": ""
+  },
+  "announcement": {
+    "id": "build-a-box-2026",
+    "text": "New: build your own box of 6 for RM45 — pickup at any outlet",
+    "href": "/build-a-box"
+  },
+  "updatesMessage": "Hi NOMS, please add me to your updates list",
+  "enquiryMessage": "Hi NOMS! I have a question:"
+}
