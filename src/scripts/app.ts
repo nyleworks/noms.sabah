@@ -56,6 +56,28 @@ if (igGrid) {
   });
 }
 
+/* Home hero, desktop: header buttons start large and shrink to normal size by the end of the hero (Niekki, 29 Dec 2026) */
+{
+  const hero = document.querySelector<HTMLElement>('#main > .hero');
+  const page = document.querySelector<HTMLElement>('header.site-header');
+  const heads = document.querySelectorAll<HTMLElement>('.site-header');
+  if (hero && page) {
+    const desktop = matchMedia('(min-width: 761px)');
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const end = Math.max(1, hero.offsetTop + hero.offsetHeight - page.offsetHeight);
+      const p = Math.min(1, Math.max(0, scrollY / end));
+      const grow = desktop.matches ? (1.6 - 0.6 * p).toFixed(3) : '1';
+      heads.forEach((h) => h.style.setProperty('--grow', grow));
+    };
+    heads.forEach((h) => (h.dataset.grow = ''));
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+}
+
 /* Announcement bar: dismissal remembered per announcement id */
 const bar = document.querySelector<HTMLElement>('[data-announce]');
 if (bar) {

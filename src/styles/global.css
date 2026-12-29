@@ -1142,3 +1142,10 @@ dialog.drawer.is-open, dialog.search.is-open, dialog.menu-panel.is-open { opacit
 .story-figures img.story-mascot, .story-figures .story-mascot img { width: min(55%, 230px); }
 #main > .panel.story-band { border-radius: clamp(28px, 4vw, 56px); } /* bottom corners rounded too (Niekki, 17 Dec 2026) */
 .menu-cards .menu-card picture { display: contents; } /* full-size menu photos come in a <picture> (29 Dec 2026) */
+/* Home hero, desktop only: header buttons start 1.6x and shrink to normal by the end of the hero (Niekki, 29 Dec 2026). --grow is set in app.ts. */
+@media (min-width: 761px) {
+  .site-header[data-grow] .site-header__left { transform-origin: left center; }
+  .site-header[data-grow] .site-header__right { transform-origin: right center; }
+  .site-header[data-grow] :is(.site-header__left, .site-header__right) { transform: translateY(calc((var(--grow, 1) - 1) * 32px)) scale(var(--grow, 1)); will-change: transform; }
+  .site-header--menu[data-grow] { height: calc(var(--header-h) + (var(--grow, 1) - 1) * 64px); }
+}
