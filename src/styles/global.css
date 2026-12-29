@@ -1141,3 +1141,4 @@ dialog.drawer.is-open, dialog.search.is-open, dialog.menu-panel.is-open { opacit
 #main:has(> .hero) > section.story-band { min-height: 0; padding-block: clamp(64px, 8vh, 96px) clamp(40px, 6vh, 64px); }
 .story-figures img.story-mascot, .story-figures .story-mascot img { width: min(55%, 230px); }
 #main > .panel.story-band { border-radius: clamp(28px, 4vw, 56px); } /* bottom corners rounded too (Niekki, 17 Dec 2026) */
+.menu-cards .menu-card picture { display: contents; } /* full-size menu photos come in a <picture> (29 Dec 2026) */

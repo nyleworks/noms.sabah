@@ -2,13 +2,14 @@
 import Icon from './Icon.astro';
 import Header from './Header.astro';
 import site from '../data/site.json';
-import { asset, thumb } from '../lib/images';
+import { Picture } from 'astro:assets';
+import { asset } from '../lib/images';
 const path = Astro.url.pathname;
 // Top drop-down menu: page links as block buttons on the left, big category cards on the right.
 const cats = [
-  { label: 'Soft Cookies', href: '/menu#soft', tint: 'classic-og', img: await thumb('photos/menu-soft-cookies.jpg', 340), photo: true },
-  { label: 'Crunchy Bottles', href: '/menu#crunchy', tint: 'bottle-sea-salt-choco-crunch', img: await thumb('photos/menu-crunchy-bottles.jpg', 340), photo: true },
-  { label: 'Boxes & Sets', href: '/menu#boxes', tint: 'raspberry-cheesecake', img: await thumb('photos/boxes-sets.jpg', 340), photo: true },
+  { label: 'Soft Cookies', href: '/menu#soft', tint: 'classic-og', img: asset('photos/menu-soft-cookies.jpg') },
+  { label: 'Crunchy Bottles', href: '/menu#crunchy', tint: 'bottle-sea-salt-choco-crunch', img: asset('photos/menu-crunchy-bottles.jpg') },
+  { label: 'Boxes & Sets', href: '/menu#boxes', tint: 'raspberry-cheesecake', img: asset('photos/boxes-sets.jpg') },
 ];
 const links = [
   { href: '/build-a-box', label: 'Build a Box' },
@@ -31,7 +32,7 @@ const links = [
       {cats.map((c) => (
         <li>
           <a class="menu-card" href={c.href} data-tint={c.tint}>
-            <img src={c.img} width="160" height="160" alt="" loading="lazy" decoding="async" class="is-photo" />
+            <Picture src={c.img} alt="" class="is-photo" formats={['avif', 'webp']} widths={[400, 700, 1000]} sizes="(max-width: 760px) 60vw, 34vw" loading="lazy" decoding="async" />
             <span>{c.label}</span>
           </a>
         </li>
